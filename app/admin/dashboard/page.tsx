@@ -4,7 +4,6 @@ import {useEffect, useState} from 'react';
 import DashboardHeader from '../components/header';
 import Sidebar from '../components/sidebar';
 import {deleteProduct, getProducts} from '@/app/actions/product';
-import AddProductModal from '../components/AddProductModal';
 import AddProductForm from '../components/addproduct';
 
 export default function Dashboard() {
@@ -82,7 +81,7 @@ export default function Dashboard() {
                 </span>
               </div>
               <span className="text-xs font-bold text-[#93405f] bg-white px-2.5 py-1 rounded-full shadow-sm">
-                Urgent
+                Not connected
               </span>
             </div>
             <p className="text-[#93405f] text-xs tracking-wider font-bold font-['Plus_Jakarta_Sans'] uppercase">
@@ -372,7 +371,7 @@ export default function Dashboard() {
       </main>
 
       {/* Floating Action Button - Mobile/Quick Access */}
-      <button className="fixed bottom-8 right-8 w-14 h-14 bg-[#974400] text-white rounded-full shadow-2xl flex items-center justify-center hover:scale-110 active:scale-95 transition-transform z-50 md:hidden">
+      <button type="button" disabled className="fixed bottom-8 right-8 opacity-40 cursor-not-allowed w-14 h-14 bg-[#974400] text-white rounded-full shadow-2xl flex items-center justify-center hover:scale-110 active:scale-95 transition-transform z-50 md:hidden">
         <span className="material-symbols-outlined" data-icon="add">
           add
         </span>

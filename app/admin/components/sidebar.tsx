@@ -8,7 +8,7 @@ import AddProductModal from './AddProductModal';
 
 export default function Sidebar() {
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const {loading, currentUser} = useUser();
+  const {currentUser} = useUser();
   const pathname = usePathname();
 
   const navItems = [
@@ -26,6 +26,16 @@ export default function Sidebar() {
       href: '/admin/customers',
       icon: 'group',
       label: 'Customers',
+    },
+    {
+      href: '/admin/analytics',
+      icon: 'analytics',
+      label: 'Analytics',
+    },
+    {
+      href: '/admin/settings',
+      icon: 'settings',
+      label: 'Settings',
     },
   ];
 
@@ -95,15 +105,12 @@ export default function Sidebar() {
         {/* User Profile & Quick Action */}
         <div className="mt-auto p-4 bg-[#fcf2e3] rounded-xl border border-[#ddc1b3]/30">
           <div className="flex items-center gap-3 mb-4">
-            <img
-              alt="Store Manager Profile"
-              className="w-10 h-10 rounded-full object-cover ring-2 ring-[#fcc340]/30"
-              data-alt="Professional portrait of a middle-aged male store manager with a warm smile in a premium retail environment"
-              src="https://lh3.googleusercontent.com/aida-public/AB6AXuCxgltMnpY3g2f1IITocyxafgwh5eOwz9BcPeS6HENwvdtr7YzHk1mZKWMGh3KuamHyFeJ2upp8wU5afGHAkAKNa5_AiBRJ944cQ56rT0wQXuoWGkCD6Ku0-rMlrqH5XG7Or3kx1MbYuzeHAHgBzzvMnOV5F4D3zPVg__FNwnOYtkPXcj-MCYPBEgQEriXQxJx85D4_T42W9fMsMQkPkUy67wanqfCP-PKZs7iArFJ1UmwoBokNzILcY0skq6YJJGOMdwWM0XUaRAI"
-            />
+            <div className="flex size-10 items-center justify-center rounded-full bg-[#974400]/10 text-sm font-bold text-[#974400] ring-2 ring-[#fcc340]/30">
+              {(currentUser?.name || 'A').slice(0, 1).toUpperCase()}
+            </div>
             <div className="min-w-0">
               <p className="text-xs font-bold text-[#1f1b12] truncate">
-                {currentUser?.name}
+                {currentUser?.name || 'Administrator'}
               </p>
               <p className="text-[10px] text-[#564338] font-medium">Admin</p>
             </div>

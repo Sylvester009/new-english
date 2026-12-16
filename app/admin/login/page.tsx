@@ -17,6 +17,13 @@ export default function Login() {
     }
   }, [state]);
 
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('error') === 'unauthorized') {
+      toast.error('Your account does not have administrator access.');
+    }
+  }, []);
+
   return (
     <>
       <main className="min-h-screen flex flex-col md:flex-row">

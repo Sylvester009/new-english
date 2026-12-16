@@ -27,7 +27,7 @@ Unlike traditional portfolio projects, New English features authentication, data
 
 New English was developed as a digital representation of Old English Bakery & Superstores, providing an online storefront where customers can browse products and place orders.
 
-The platform includes a dedicated administrative dashboard where authorized users can manage products, monitor orders, and maintain store inventory directly from the application.
+The platform includes a dedicated administrative dashboard where authorized users can manage products, review existing orders, and maintain the catalogue.
 
 ---
 
@@ -166,7 +166,11 @@ Create a `.env.local` file:
 ```env
 NEXT_PUBLIC_SUPABASE_URL=
 NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=
+NEXT_PUBLIC_SITE_URL=http://localhost:3000
+SUPABASE_SERVICE_ROLE_KEY=
 ```
+
+`SUPABASE_SERVICE_ROLE_KEY` is server-only. Never prefix it with `NEXT_PUBLIC_` or expose it in client code.
 
 ### Start Development Server
 

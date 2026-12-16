@@ -20,11 +20,11 @@ export default function DashboardHeader() {
           </span>
           <input
             className="w-full sm:w-64 pl-10 pr-4 py-2.5 bg-white border-2 border-[#ddc1b3] rounded-xl focus:ring-4 focus:ring-[#fcc340]/20 focus:border-[#fcc340] transition-all outline-none font-['Plus_Jakarta_Sans'] text-base leading-[1.5] placeholder:text-[#8a7266]/50"
-            placeholder="Search products..."
+            placeholder="Product search coming soon" disabled
             type="text"
           />
         </div>
-        <button className="bg-[#f1e7d8] text-[#1f1b12] px-4 py-2.5 rounded-xl font-bold flex items-center gap-2 border border-[#ddc1b3]/20 hover:bg-[#ebe1d3] transition-colors whitespace-nowrap">
+        <button type="button" disabled className="bg-[#f1e7d8] disabled:cursor-not-allowed disabled:opacity-50 text-[#1f1b12] px-4 py-2.5 rounded-xl font-bold flex items-center gap-2 border border-[#ddc1b3]/20 hover:bg-[#ebe1d3] transition-colors whitespace-nowrap">
           <span
             className="material-symbols-outlined text-lg"
             data-icon="filter_list"
