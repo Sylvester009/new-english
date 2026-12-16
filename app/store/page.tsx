@@ -1,22 +1,22 @@
 import products from '@/data/products.json';
-
 import StoreClient from './storeClient';
 
 export const iframeHeight = '800px';
+export const description = 'Browse the New English store.';
 
-export const description = 'A sidebar with a header and a search form.';
-
-export async function generateStaticParams() {
-  const categories = [...new Set(products.map(p => p.category))];
-
-  return categories.map(category => ({
-    category: category.toLowerCase().replace(/\s+/g, '-'),
-  }));
+interface StorePageProps {
+  searchParams: Promise<{ category?: string | string[] }>;
 }
 
-export default async function StorePage() {
-  // You can fetch initial data here if needed
-  const categories = [...new Set(products.map(p => p.category))];
+export default async function StorePage({ searchParams }: StorePageProps) {
+  const categories = [...new Set(products.map(product => product.category))];
+  const params = await searchParams;
+  const requestedCategory = Array.isArray(params.category)
+    ? params.category[0]
+    : params.category;
+  const initialCategory = requestedCategory && categories.includes(requestedCategory)
+    ? requestedCategory
+    : categories[0];
 
-  return <StoreClient categories={categories} />;
+  return <StoreClient categories={categories} initialCategory={initialCategory} />;
 }

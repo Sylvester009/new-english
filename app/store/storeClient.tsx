@@ -4,7 +4,7 @@ import {AppSidebar} from '@/components/app-sidebar';
 import {SiteHeader} from '@/components/site-header';
 import {SidebarInset, SidebarProvider} from '@/components/ui/sidebar';
 import {Tabs, TabsContent} from '@/components/ui/tabs';
-import {useState} from 'react';
+import {useEffect, useState} from 'react';
 import {categoryDescriptions} from '../data';
 import {ProductType} from '@/types/product';
 import dynamic from 'next/dynamic';
@@ -24,9 +24,21 @@ const ProductList = dynamic(() => import('../components/product'), {
   ),
 });
 
-export default function StoreClient({categories}: {categories: string[]}) {
-  const [active, setActive] = useState(categories[0] || 'Bakery');
+export default function StoreClient({
+  categories,
+  initialCategory,
+}: {
+  categories: string[];
+  initialCategory?: string;
+}) {
+  const [active, setActive] = useState(initialCategory || categories[0] || 'Bakery');
   const [search, setSearch] = useState('');
+
+  useEffect(() => {
+    if (initialCategory && categories.includes(initialCategory)) {
+      setActive(initialCategory);
+    }
+  }, [initialCategory, categories]);
 
   return (
     <div className="[--header-height:calc(--spacing(14))]">
@@ -37,33 +49,19 @@ export default function StoreClient({categories}: {categories: string[]}) {
           <SidebarInset>
             <section className="flex-1 px-6 pt-10 pb-20">
               <Tabs value={active}>
-                {/* <!-- Header & Breadcrumbs --> */}
-                <nav className="mb-6 flex items-center space-x-2 text-[11px] tracking-[0.18em] uppercase label-md text-stone-400">
-                  <a
-                    className="hover:text-[#974400] transition-colors"
-                    href="#"
-                  >
-                    Store Front
-                  </a>
-                  <span className="material-symbols-outlined text-[10px]">
-                    chevron_right
-                  </span>
+                <nav className="mb-6 flex items-center space-x-2 text-[11px] tracking-[0.18em] uppercase label-md text-stone-400" aria-label="Store breadcrumb">
+                  <a className="hover:text-[#974400] transition-colors" href="/store">Store Front</a>
+                  <span className="material-symbols-outlined text-[10px]" aria-hidden="true">chevron_right</span>
                   <span className="primary">{active}</span>
                 </nav>
                 <TabsContent value={active}>
                   <header className="mb-[64px]">
-                    <h1 className="display-lg primary italic mb-5 tracking-tight">
-                      {active}
-                    </h1>
+                    <h1 className="display-lg primary italic mb-5 tracking-tight">{active}</h1>
                     <p className="body-lg on-surface-variant max-w-2xl leading-relaxed text-[17px]">
                       {categoryDescriptions[active as ProductType]}
                     </p>
                   </header>
-                  {/* <!-- Product List --> */}
-                  <ProductList
-                    productType={active as ProductType}
-                    search={search}
-                  />
+                  <ProductList productType={active as ProductType} search={search} />
                 </TabsContent>
               </Tabs>
             </section>
