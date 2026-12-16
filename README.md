@@ -38,7 +38,7 @@ The platform includes a dedicated administrative dashboard where authorized user
 - Browse available products
 - View product details
 - Add products to cart
-- Place orders online
+- Prepare a delivery or pickup checkout
 - Responsive shopping experience across devices
 
 ### Authentication
@@ -88,9 +88,9 @@ Supabase serves as the backend database for:
 
 ### Orders
 
-- Store customer orders
-- Retrieve orders for administrative review
+- Retrieve existing customer orders for administrative review
 - Display order information within the dashboard
+- Order submission remains disabled until a verified payment integration is connected
 
 ---
 
@@ -127,10 +127,9 @@ Supabase serves as the backend database for:
 ## 📦 Order Workflow
 
 1. Customer browses available products.
-2. Customer places an order.
-3. Order details are stored in Supabase.
-4. Administrators can view orders in the dashboard.
-5. Orders can be processed and managed centrally.
+2. Customer reviews their basket and delivery details.
+3. Payment and order submission remain disabled until server-side payment verification is implemented.
+4. Existing orders can be reviewed by administrators in the dashboard.
 
 ---
 
