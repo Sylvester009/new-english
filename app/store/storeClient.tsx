@@ -4,7 +4,7 @@ import {AppSidebar} from '@/components/app-sidebar';
 import {SiteHeader} from '@/components/site-header';
 import {SidebarInset, SidebarProvider} from '@/components/ui/sidebar';
 import {Tabs, TabsContent} from '@/components/ui/tabs';
-import {useEffect, useState} from 'react';
+import {useState} from 'react';
 import {categoryDescriptions} from '../data';
 import {ProductType} from '@/types/product';
 import dynamic from 'next/dynamic';
@@ -33,12 +33,6 @@ export default function StoreClient({
 }) {
   const [active, setActive] = useState(initialCategory || categories[0] || 'Bakery');
   const [search, setSearch] = useState('');
-
-  useEffect(() => {
-    if (initialCategory && categories.includes(initialCategory)) {
-      setActive(initialCategory);
-    }
-  }, [initialCategory, categories]);
 
   return (
     <div className="[--header-height:calc(--spacing(14))]">

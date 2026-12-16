@@ -1,6 +1,6 @@
 'use client';
 
-import {useEffect, useState} from 'react';
+import {useEffect, useMemo, useState} from 'react';
 import {getOrdersForAdmin} from '@/app/actions/orders';
 import Sidebar from '../components/sidebar';
 import TopAppBar from '../components/top-appbar';
@@ -23,7 +23,6 @@ type TabType = 'all' | 'pending' | 'paid' | 'shipped';
 
 export default function Orders() {
   const [orders, setOrders] = useState<Order[]>([]);
-  const [filteredOrders, setFilteredOrders] = useState<Order[]>([]);
   const [activeTab, setActiveTab] = useState<TabType>('all');
   const [isLoading, setIsLoading] = useState(true);
   const [loadError, setLoadError] = useState<string | null>(null);
@@ -32,10 +31,8 @@ export default function Orders() {
   useEffect(() => {
     async function fetchOrders() {
       try {
-        setIsLoading(true);
         const data = await getOrdersForAdmin();
         setOrders(data as Order[]);
-        setFilteredOrders(data as Order[]);
       } catch (err) {
         const message = err instanceof Error ? err.message : 'Unable to load orders.';
         setLoadError(message);
@@ -47,20 +44,20 @@ export default function Orders() {
     fetchOrders();
   }, []);
 
-  useEffect(() => {
+  const filteredOrders = useMemo(() => {
     const now = new Date();
     let cutoff: Date | null = null;
     if (dateRange === '7') cutoff = new Date(now.getTime() - 7 * 86400000);
     if (dateRange === '30') cutoff = new Date(now.getTime() - 30 * 86400000);
     if (dateRange === 'month') cutoff = new Date(now.getFullYear(), now.getMonth(), 1);
 
-    setFilteredOrders(orders.filter(order => {
+    return orders.filter(order => {
       const status = (order.payment_status || '').toLowerCase();
       const matchesStatus = activeTab === 'all' || status === activeTab;
       const createdAt = new Date(order.created_at);
       const matchesDate = !cutoff || (Number.isFinite(createdAt.getTime()) && createdAt >= cutoff);
       return matchesStatus && matchesDate;
-    }));
+    });
   }, [activeTab, dateRange, orders]);
 
   const totalOrdersCount = orders.length;
