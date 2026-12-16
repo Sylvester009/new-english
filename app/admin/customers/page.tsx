@@ -4,7 +4,6 @@ import TopAppBar from '../components/top-appbar';
 
 export default async function Customers() {
   const users = await getAllSystemUsers();
-  console.log(users);
   return (
     <>
       <Sidebar />
@@ -54,7 +53,7 @@ export default async function Customers() {
                 TOTAL CUSTOMERS
               </p>
               <h3 className="font-['Noto_Serif'] text-3xl font-bold text-[#1f1b12]">
-                1,284
+                {users?.length ?? 0}
               </h3>
               <div className="mt-4 flex items-center text-emerald-600 text-sm font-bold font-['Plus_Jakarta_Sans']">
                 <span
@@ -63,7 +62,7 @@ export default async function Customers() {
                 >
                   trending_up
                 </span>
-                +12% from last month
+                Registered accounts
               </div>
             </div>
             <div className="bg-[#ffffff] p-5 lg:p-6 rounded-xl border border-orange-50/50 shadow-sm hover:shadow-md transition-shadow">
@@ -71,7 +70,7 @@ export default async function Customers() {
                 ACTIVE SESSIONS
               </p>
               <h3 className="font-['Noto_Serif'] text-3xl font-bold text-[#1f1b12]">
-                142
+                —
               </h3>
               <div className="mt-4 flex items-center text-amber-600 text-sm font-bold font-['Plus_Jakarta_Sans']">
                 <span
@@ -80,7 +79,7 @@ export default async function Customers() {
                 >
                   bolt
                 </span>
-                Real-time activity
+                Session tracking not connected
               </div>
             </div>
             <div className="bg-[#ffffff] p-5 lg:p-6 rounded-xl border border-orange-50/50 shadow-sm hover:shadow-md transition-shadow">
@@ -88,7 +87,7 @@ export default async function Customers() {
                 AVG. ORDER VALUE
               </p>
               <h3 className="font-['Noto_Serif'] text-3xl font-bold text-[#1f1b12]">
-                £84.50
+                —
               </h3>
               <div className="mt-4 flex items-center text-emerald-600 text-sm font-bold font-['Plus_Jakarta_Sans']">
                 <span
@@ -97,7 +96,7 @@ export default async function Customers() {
                 >
                   trending_up
                 </span>
-                +5% vs last year
+                Order analytics not connected
               </div>
             </div>
             <div className="bg-[#ffffff] p-5 lg:p-6 rounded-xl border border-orange-50/50 shadow-sm hover:shadow-md transition-shadow">
@@ -105,7 +104,7 @@ export default async function Customers() {
                 LOYALTY MEMBERS
               </p>
               <h3 className="font-['Noto_Serif'] text-3xl font-bold text-[#1f1b12]">
-                856
+                —
               </h3>
               <div className="mt-4 flex items-center text-[#93405f] text-sm font-bold font-['Plus_Jakarta_Sans']">
                 <span
@@ -114,7 +113,7 @@ export default async function Customers() {
                 >
                   verified
                 </span>
-                67% Conversion
+                Loyalty programme not connected
               </div>
             </div>
           </section>

@@ -15,11 +15,6 @@ export default function Login() {
     if (state?.message) {
       toast.error(state.message, {position: 'top-right'});
     }
-    if (!state?.message) {
-      toast.success('Login successfully, redirecting to the dashboard', {
-        position: 'top-right',
-      });
-    }
   }, [state]);
 
   return (

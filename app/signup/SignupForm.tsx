@@ -126,7 +126,7 @@ export default function SignupForm() {
               </span>
             </div>
             <p className="text-xs text-[#564338]/80 px-1">
-              Use at least 8 characters for better security.
+              Use 8+ characters with at least one letter, number, and special character.
             </p>
             {state?.errors?.password && (
               <div>
@@ -148,35 +148,8 @@ export default function SignupForm() {
             Create Account
           </button>
         </form>
-        <div className="mt-12 pt-8 border-t border-[#8a7266]/10 flex flex-col items-center space-y-6">
-          <p className="text-sm label-bold outline-variant uppercase tracking-widest">
-            Or Continue With
-          </p>
-          <div className="flex space-x-4 w-full">
-            <button className="flex-1 flex items-center justify-center space-x-2 py-3 border-2 border-[#8a7266]/10 rounded-lg hover:bg-[#fcf2e3] transition-colors group">
-              <img
-                alt="Google Logo"
-                className="w-5 h-5"
-                src="https://lh3.googleusercontent.com/aida-public/AB6AXuCYUHEBjJgW3amGF4F-2WHp5nXgIFVGJ2QAU7YwuXg0Zi6dbrNcKbRYFXrv_Gx5c36VEltWo5EV7A6SWJ2W4uPQ7R7lL76eTWMXR0zx2pQY4synmPNIpepTi5JflmpeTAoKVj3j982KM9lE3Lm-riKkeCs8ah-u8XUCXjl59xH0r4bcOkAA0MqFgjiDQA43bKgF04B1owCRDxz8vOTt8Li_WPdjFPL_Y9ygm6kf9KHekbemF7acV28S8xpbowjqkFTx1TuKCiv2WHo"
-              />
-              <span className="label-bold text-xs uppercase on-surface-variant group-hover:text-[#1f1b12]">
-                Google
-              </span>
-            </button>
-            <button className="flex-1 flex items-center justify-center space-x-2 py-3 border-2 border-[#8a7266]/10 rounded-lg hover:bg-[#fcf2e3] transition-colors group">
-              <span
-                className="material-symbols-outlined text-xl on-surface-variant group-hover:text-[#1f1b12]"
-                data-icon="apple"
-              >
-                ios
-              </span>
-              <span className="label-bold text-xs uppercase on-surface-variant group-hover:text-[#1f1b12]">
-                Apple
-              </span>
-            </button>
-          </div>
-        </div>
-      </div>
+        <p className="mt-6 text-center text-xs text-[#8a7266]">We’ll send a verification link to your email address.</p>
+    </div>
       {/* <!-- Footer Credits --> */}
       <footer className="mt-20 text-center text-xs outline-variant tracking-wide label-bold uppercase">
         © New English Superstore. All Rights Reserved.

@@ -116,12 +116,7 @@ export default function Login() {
                   >
                     Password
                   </label>
-                  <a
-                    className="label-bold secondary hover:text-[#974400] transition-colors"
-                    href="#"
-                  >
-                    Forgot password?
-                  </a>
+
                 </div>
                 <div className="relative">
                   <input
