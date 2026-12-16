@@ -1,6 +1,7 @@
 'use client';
 
 import Image from 'next/image';
+import Link from 'next/link';
 import Delivery from '../components/delivery';
 import Info from '../components/info';
 import Review from '../components/review';
@@ -25,80 +26,58 @@ export default function Checkout() {
     return null;
   }
 
+  if (items.length === 0) {
+    return (
+      <main className="min-h-screen bg-[#fff8f1]">
+        <Header />
+        <section className="mx-auto flex max-w-2xl flex-col items-center px-6 py-24 text-center">
+          <div className="mb-5 flex size-16 items-center justify-center rounded-2xl bg-[#fcf2e3] text-[#974400]">
+            <span className="material-symbols-outlined text-3xl" aria-hidden="true">shopping_bag</span>
+          </div>
+          <h1 className="font-['Noto_Serif'] text-3xl font-semibold text-[#1f1b12]">Your basket is empty</h1>
+          <p className="mt-3 text-sm leading-7 text-[#665347]">Add a few items from the store before continuing to checkout.</p>
+          <Link href="/store" className="mt-7 inline-flex min-h-12 items-center justify-center rounded-xl bg-[#974400] px-6 text-sm font-bold text-white transition hover:bg-[#7d3800]">
+            Browse the store
+          </Link>
+        </section>
+        <Footer />
+      </main>
+    );
+  }
+
 
   return (
     <main className="max-w-full bg-[#fff8f1]">
       <Header />
 
-      {/* Progress Tracker - Optimized spacing */}
-      <div className="mb-12 md:mb-16 px-4 sm:px-6 py-8 md:py-16 lg:py-16 mx-auto">
-        <div className="flex items-center justify-between max-w-3xl mx-auto relative">
-          {/* Line background - Using color reference from CSS */}
-          <div className="absolute top-1/2 left-0 w-full h-0.5 bg-[#ebe1d3] -translate-y-1/2 z-0 rounded-full"></div>
+      <nav aria-label="Checkout progress" className="mx-auto mb-10 max-w-3xl px-4 py-8 sm:px-6 md:py-12">
+        <div className="relative flex items-center justify-between">
+          <div className="absolute left-0 top-5 h-0.5 w-full -translate-y-1/2 rounded-full bg-[#ebe1d3]" />
+          {[
+            { label: 'Info', icon: 'person' },
+            { label: 'Delivery', icon: 'local_shipping' },
+            { label: 'Review', icon: 'rate_review' },
+            { label: 'Payment', icon: 'payments' },
+          ].map((item, index) => {
+            const stepNumber = index + 1;
+            const isComplete = step > stepNumber;
+            const isCurrent = step === stepNumber;
 
-          {/* Info (Completed) */}
-          <div className="relative z-10 flex flex-col items-center gap-2.5">
-            <div className="w-10 h-10 rounded-full bg-[#fcc340] text-[#6f5100] flex items-center justify-center shadow-md ring-2 ring-[#fcc340]/20">
-              <span
-                className="material-symbols-outlined text-sm material-symbols-filled"
-                data-icon="check"
-                data-weight="fill"
-              >
-                check
-              </span>
-            </div>
-            <span className="text-sm leading-[1.2] tracking-wider font-bold font-['Plus_Jakarta_Sans'] text-[#564338]">
-              Info
-            </span>
-          </div>
-
-          {/* Delivery (Active) */}
-          <div className="relative z-10 flex flex-col items-center gap-2.5">
-            <div className="w-12 h-12 rounded-full bg-[#bb5808] text-[#fffbff] flex items-center justify-center shadow-lg ring-4 ring-[#bb5808]/20">
-              <span
-                className="material-symbols-outlined text-base material-symbols-filled"
-                data-icon="local_shipping"
-                data-weight="fill"
-              >
-                local_shipping
-              </span>
-            </div>
-            <span className="text-sm leading-[1.2] tracking-wider font-bold font-['Plus_Jakarta_Sans'] text-[#974400]">
-              Delivery
-            </span>
-          </div>
-
-          {/* Review (Pending) */}
-          <div className="relative z-10 flex flex-col items-center gap-2.5">
-            <div className="w-10 h-10 rounded-full bg-[#ebe1d3] text-[#564338] flex items-center justify-center">
-              <span
-                className="material-symbols-outlined text-sm"
-                data-icon="rate_review"
-              >
-                rate_review
-              </span>
-            </div>
-            <span className="text-sm leading-[1.2] tracking-wider font-bold font-['Plus_Jakarta_Sans'] text-[#564338]/60">
-              Review
-            </span>
-          </div>
-
-          {/* Payment (Pending) */}
-          <div className="relative z-10 flex flex-col items-center gap-2.5">
-            <div className="w-10 h-10 rounded-full bg-[#ebe1d3] text-[#564338] flex items-center justify-center">
-              <span
-                className="material-symbols-outlined text-sm"
-                data-icon="payments"
-              >
-                payments
-              </span>
-            </div>
-            <span className="text-sm leading-[1.2] tracking-wider font-bold font-['Plus_Jakarta_Sans'] text-[#564338]/60">
-              Payment
-            </span>
-          </div>
+            return (
+              <div key={item.label} aria-current={isCurrent ? 'step' : undefined} className="relative z-10 flex flex-col items-center gap-2">
+                <div className={`flex size-10 items-center justify-center rounded-full transition-colors ${isComplete ? 'bg-[#fcc340] text-[#6f5100]' : isCurrent ? 'size-12 bg-[#bb5808] text-white ring-4 ring-[#bb5808]/15' : 'bg-[#ebe1d3] text-[#8a7266]'}`}>
+                  <span className="material-symbols-outlined text-lg" aria-hidden="true">
+                    {isComplete ? 'check' : item.icon}
+                  </span>
+                </div>
+                <span className={`text-xs font-bold tracking-wide sm:text-sm ${isCurrent ? 'text-[#974400]' : isComplete ? 'text-[#564338]' : 'text-[#8a7266]'}`}>
+                  {item.label}
+                </span>
+              </div>
+            );
+          })}
         </div>
-      </div>
+      </nav>
 
       {/* Main Content Grid - Optimized gap and padding */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 xl:gap-12 items-start px-4 sm:px-6 py-8 md:py-12 lg:py-10 max-w-7xl mx-auto">
