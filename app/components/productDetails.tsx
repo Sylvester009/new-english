@@ -20,6 +20,7 @@ export default function ProductDetails({
   const [quantity, setQuantity] = useState(1);
 
   const addToCart = useCartStore(state => state.addToCart);
+  const formatCurrency = (amount: number) => new Intl.NumberFormat('en-NG', { style: 'currency', currency: 'NGN' }).format(Number(amount) || 0);
 
   const [isAdding, setIsAdding] = useState(false);
 
@@ -88,29 +89,15 @@ export default function ProductDetails({
               <span className="bg-[#fcc340]/30 text-[#974400] text-sm font-bold font-['Plus_Jakarta_Sans'] px-3 py-1 rounded-full uppercase text-[10px] tracking-widest">
                 {product.tag || product.category}
               </span>
-              <div className="flex items-center gap-1 text-[#564338]">
-                <span className="material-symbols-outlined text-sm material-symbols-filled text-[#fcc340]">
-                  star
-                </span>
-                <span className="text-sm font-bold font-['Plus_Jakarta_Sans']">
-                  4.9 (120 reviews)
-                </span>
-              </div>
             </div>
 
             <h1 className="font-['Noto_Serif'] text-[48px] leading-[1.1] font-bold text-[#974400]">
               {product.name}
             </h1>
 
-            <div className="flex items-baseline gap-4 pt-1">
+            <div className="pt-1">
               <span className="font-['Noto_Serif'] text-[32px] leading-[1.3] font-semibold text-[#974400]">
-                #{product.price.toFixed(2)}
-              </span>
-              <span className="text-[#564338] line-through font-['Plus_Jakarta_Sans'] text-base leading-normal">
-                #{(product.price * 1.2).toFixed(2)}
-              </span>
-              <span className="bg-green-100 text-green-800 text-xs font-semibold px-2.5 py-0.5 rounded">
-                Save 20%
+                {formatCurrency(product.price)}
               </span>
             </div>
 
@@ -138,7 +125,8 @@ export default function ProductDetails({
                     {quantity}
                   </span>
                   <button
-                    onClick={() => setQuantity(q => Math.max(1, q + 1))}
+                    onClick={() => setQuantity(q => Math.min(99, q + 1))}
+                    disabled={quantity >= 99}
                     className="w-10 h-10 flex items-center justify-center hover:bg-[#fcf2e3] rounded-lg transition-colors"
                     aria-label="Increase quantity"
                   >
@@ -157,13 +145,6 @@ export default function ProductDetails({
                   {isAdding ? 'Adding...' : 'Add to Bag'}
                 </button>
               </div>
-              <div className="flex items-center gap-2 text-sm text-[#ba1a1a] mt-1 font-['Plus_Jakarta_Sans'] font-medium">
-                <span className="relative flex h-2 w-2">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#ba1a1a] opacity-75"></span>
-                  <span className="relative inline-flex rounded-full h-2 w-2 bg-[#ba1a1a]"></span>
-                </span>
-                <span>Only 12 left for today&apos;s delivery</span>
-              </div>
             </div>
 
             {/* Value Props */}
@@ -173,7 +154,7 @@ export default function ProductDetails({
                   oven_gen
                 </span>
                 <span className="text-[10px] font-bold uppercase tracking-wider text-[#1f1b12] font-['Plus_Jakarta_Sans']">
-                  Stone Baked
+                  Thoughtfully Selected
                 </span>
               </div>
               <div className="flex flex-col items-center text-center gap-1.5">
@@ -181,7 +162,7 @@ export default function ProductDetails({
                   timer
                 </span>
                 <span className="text-[10px] font-bold uppercase tracking-wider text-[#1f1b12] font-['Plus_Jakarta_Sans']">
-                  36h Ferment
+                  Easy Ordering
                 </span>
               </div>
               <div className="flex flex-col items-center text-center gap-1.5">
@@ -189,7 +170,7 @@ export default function ProductDetails({
                   eco
                 </span>
                 <span className="text-[10px] font-bold uppercase tracking-wider text-[#1f1b12] font-['Plus_Jakarta_Sans']">
-                  100% Organic
+                  Store Support
                 </span>
               </div>
             </div>
@@ -216,9 +197,11 @@ export default function ProductDetails({
                   key={item.id}
                   className="bg-[#ffffff] rounded-xl border border-[#ddc1b3]/50 p-4 shadow-sm hover:shadow-md transition-all group"
                 >
-                  <div className="aspect-square rounded-lg overflow-hidden mb-4 bg-[#f6edde]">
-                    <img
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  <div className="relative aspect-square rounded-lg overflow-hidden mb-4 bg-[#f6edde]">
+                    <Image
+                      fill
+                      sizes="(max-width: 768px) 50vw, 25vw"
+                      className="object-cover group-hover:scale-105 transition-transform duration-500"
                       src={item.image_url}
                       alt={item.name}
                     />
@@ -227,9 +210,9 @@ export default function ProductDetails({
                     {item.name}
                   </h4>
                   <p className="text-sm font-bold font-['Plus_Jakarta_Sans'] text-[#564338] mb-4">
-                    £{item.price.toFixed(2)}
+                    {formatCurrency(item.price)}
                   </p>
-                  <button className="w-full py-2.5 bg-[#fcc340] text-[#6f5100] font-bold font-['Plus_Jakarta_Sans'] rounded-xl text-sm flex items-center justify-center gap-2 hover:brightness-105 active:scale-[0.98] transition-all">
+                  <button type="button" onClick={() => addToCart(item)} className="w-full py-2.5 bg-[#fcc340] text-[#6f5100] font-bold font-['Plus_Jakarta_Sans'] rounded-xl text-sm flex items-center justify-center gap-2 hover:brightness-105 active:scale-[0.98] transition-all">
                     <span className="material-symbols-outlined text-sm">
                       add
                     </span>
