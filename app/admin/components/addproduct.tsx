@@ -13,55 +13,53 @@ interface ProductFormProps {
   onCancel?: () => void;
 }
 
-export default function AddProductForm({
-  productToEdit,
-  onSuccess,
-  onCancel,
-}: ProductFormProps) {
+export default function AddProductForm({ productToEdit, onSuccess, onCancel }: ProductFormProps) {
   const [loading, setLoading] = useState(false);
   const [file, setFile] = useState<File | null>(null);
-
   const isEditing = !!productToEdit;
 
   async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    const form = event.currentTarget;
+    const formData = new FormData(form);
+    const price = Number(formData.get('price'));
+
+    if (!Number.isFinite(price) || price < 0) {
+      toast.error('Enter a valid, non-negative price.');
+      return;
+    }
+    if (file && (!file.type.startsWith('image/') || file.size > 5 * 1024 * 1024)) {
+      toast.error('Choose an image smaller than 5 MB.');
+      return;
+    }
+
     setLoading(true);
-
-    const formData = new FormData(event.currentTarget);
-
-    // Process comma-separated tags into a clean string array
-    const rawTags = formData.get('tags') as string;
-    const tagsArray = rawTags ? rawTags.split(',').map(t => t.trim()) : [];
-
     try {
-      let image_url = '';
-
-      // 1. If a file is selected, upload it first to get the URL
-      if (file) {
-        image_url = await uploadProductImage(file);
-      }
+      const image_url = file
+        ? await uploadProductImage(file)
+        : productToEdit?.image_url || '';
 
       const productPayload = {
-        name: formData.get('name') as string,
-        description: formData.get('description') as string,
+        name: String(formData.get('name') || '').trim(),
+        description: String(formData.get('description') || '').trim(),
         image_url,
-        price: parseFloat(formData.get('price') as string),
-        category: formData.get('category') as string,
-        tags: tagsArray,
+        price,
+        category: String(formData.get('category') || ''),
+        tags: String(formData.get('tags') || '').split(',').map(tag => tag.trim()).filter(Boolean),
       };
 
       if (isEditing) {
         await updateProduct(productToEdit.id, productPayload);
-        toast.success('Product updated successfully!');
+        toast.success('Product updated successfully.');
       } else {
         await createProduct(productPayload);
-        toast.success('Product created successfully!');
-        event.currentTarget.reset();
+        toast.success('Product created successfully.');
+        form.reset();
         setFile(null);
       }
-      if (onSuccess) onSuccess();
-    } catch (err: any) {
-      console.error(`Error: ${err.message}`);
+      onSuccess?.();
+    } catch (error) {
+      toast.error(error instanceof Error ? error.message : 'Unable to save this product.');
     } finally {
       setLoading(false);
     }
@@ -74,111 +72,48 @@ export default function AddProductForm({
           {isEditing ? `Edit: ${productToEdit.name}` : 'Add New Product'}
         </h2>
         {onCancel && (
-          <button
-            type="button"
-            onClick={onCancel}
-            className="text-stone-400 hover:text-stone-600 p-1"
-          >
+          <button type="button" onClick={onCancel} className="text-stone-400 hover:text-stone-600 p-1" aria-label="Close product form">
             <X className="size-5" />
           </button>
         )}
       </div>
       <div>
-        <label className="block font-medium">Product Name</label>
-        <input
-          name="name"
-          defaultValue={productToEdit?.name || ''}
-          required
-          className="w-full border p-2 rounded"
-        />
+        <label className="block font-medium" htmlFor="product-name">Product Name</label>
+        <input id="product-name" name="name" defaultValue={productToEdit?.name || ''} required maxLength={120} className="w-full border p-2 rounded" />
       </div>
-
       <div>
-        <label className="block font-medium">Description</label>
-        <textarea
-          name="description"
-          defaultValue={productToEdit?.description || ''}
-          className="w-full border p-2 rounded"
-        />
+        <label className="block font-medium" htmlFor="product-description">Description</label>
+        <textarea id="product-description" name="description" defaultValue={productToEdit?.description || ''} maxLength={2000} className="w-full border p-2 rounded" />
       </div>
-
       <div>
-        <label className="block font-medium">Price (#)</label>
-        <input
-          name="price"
-          type="number"
-          step="0.01"
-          required
-          className="w-full border p-2 rounded"
-          defaultValue={productToEdit?.price || ''}
-        />
+        <label className="block font-medium" htmlFor="product-price">Price (₦)</label>
+        <input id="product-price" name="price" type="number" min="0" step="0.01" required className="w-full border p-2 rounded" defaultValue={productToEdit?.price ?? ''} />
       </div>
-
       <div>
-        <label className="block font-medium mb-1">Category</label>
-
-        <select
-          name="category"
-          required
-          defaultValue=""
-          className="w-full border border-stone-300 p-2 rounded-lg bg-white"
-        >
-          <option value="" disabled>
-            Select a category
-          </option>
-
-          {categories.map(category => (
-            <option key={category.title} value={category.title}>
-              {category.title}
-            </option>
-          ))}
+        <label className="block font-medium mb-1" htmlFor="product-category">Category</label>
+        <select id="product-category" name="category" required defaultValue={productToEdit?.category || ''} className="w-full border border-stone-300 p-2 rounded-lg bg-white">
+          <option value="" disabled>Select a category</option>
+          {categories.map(category => <option key={category.title} value={category.title}>{category.title}</option>)}
         </select>
       </div>
-
       <div>
-        <label className="block font-medium">Tags (comma-separated)</label>
-        <input
-          name="tags"
-          placeholder="vintage, acoustic, sale"
-          className="w-full border p-2 rounded"
-          defaultValue={productToEdit?.tags?.join(', ') || ''}
-        />
+        <label className="block font-medium" htmlFor="product-tags">Tags (comma-separated)</label>
+        <input id="product-tags" name="tags" placeholder="fresh, bakery, sale" className="w-full border p-2 rounded" defaultValue={productToEdit?.tags?.join(', ') || ''} />
       </div>
-
       <div>
-        <label className="block font-semibold mb-1">
-          {isEditing
-            ? 'Replace Product Image (Optional)'
-            : 'Product Image File'}
+        <label className="block font-semibold mb-1" htmlFor="product-image">
+          {isEditing ? 'Replace Product Image (Optional)' : 'Product Image File'}
         </label>
         <div className="border-2 border-dashed border-stone-200 rounded-lg p-4 text-center cursor-pointer hover:bg-orange-50/20 transition relative">
-          <input
-            type="file"
-            accept="image/*"
-            onChange={e => setFile(e.target.files?.[0] || null)}
-            className="absolute inset-0 opacity-0 cursor-pointer"
-          />
+          <input id="product-image" type="file" accept="image/png,image/jpeg,image/webp,image/avif" onChange={e => setFile(e.target.files?.[0] || null)} className="absolute inset-0 opacity-0 cursor-pointer" />
           <UploadCloud className="mx-auto size-6 text-stone-400 mb-1" />
           <span className="text-xs text-stone-500 block">
-            {file
-              ? file.name
-              : isEditing
-                ? 'Leave empty to keep current photo'
-                : 'Click to choose an image file'}
+            {file ? file.name : isEditing ? 'Leave empty to keep current photo' : 'Click to choose an image file (max 5 MB)'}
           </span>
         </div>
       </div>
-
-      <button
-        type="submit"
-        disabled={loading}
-        className="w-full bg-[#974400] text-white p-2 my-4 rounded font-bold disabled:bg-stone-300"
-      >
-        {loading
-          ? 'Processing...'
-          : isEditing
-            ? 'Update Product'
-            : 'Save Product'}
+      <button type="submit" disabled={loading} className="w-full bg-[#974400] text-white p-2 my-4 rounded font-bold disabled:bg-stone-300">
+        {loading ? 'Processing...' : isEditing ? 'Update Product' : 'Save Product'}
       </button>
     </form>
   );
