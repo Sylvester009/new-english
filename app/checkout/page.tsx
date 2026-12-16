@@ -204,10 +204,10 @@ export default function Checkout() {
             </span>
             <div className="flex-1">
               <div className="text-[11px] leading-[1.2] tracking-wider font-bold font-['Plus_Jakarta_Sans'] text-[#564338] uppercase">
-                Secure Checkout Guaranteed
+                Payment setup in progress
               </div>
               <div className="text-[10px] text-[#564338]/70 mt-0.5">
-                Your data is protected with 256-bit encryption
+                Secure payment will be enabled when a payment provider is connected
               </div>
             </div>
           </div>
