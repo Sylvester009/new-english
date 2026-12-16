@@ -1,3 +1,5 @@
+'use client';
+
 import { ArrowLeft, LockKeyhole, WalletCards } from 'lucide-react';
 import { useCheckoutStore } from '@/store/checkout-store';
 

@@ -15,12 +15,14 @@ export default function Login() {
     if (state?.message) {
       toast.error(state.message, {position: 'top-right'});
     }
-    if (!state?.message) {
-      toast.success('Login successfully, redirecting to the store', {
-        position: 'top-right',
-      });
-    }
   }, [state]);
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('registered') === 'true') {
+      toast.success('Account created. Check your email to verify your address.');
+    }
+  }, []);
 
   return (
     <>

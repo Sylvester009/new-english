@@ -9,7 +9,7 @@ export default function Home() {
       <main className="textured-bg min-h-screen">
         <Hero />
         <ProductBento />
-        <section className="max-w-7xl mx-auto px-6 py-32 grid md:grid-cols-2 gap-16 items-center bg-[#fffaf3]">
+        <section id="our-story" className="max-w-7xl mx-auto px-6 py-32 grid md:grid-cols-2 gap-16 items-center bg-[#fffaf3]">
           <div className="relative">
             <div className="absolute -top-12 -left-12 w-64 h-64 bg-secondary-container/20 rounded-full blur-3xl -z-10"></div>
             <img

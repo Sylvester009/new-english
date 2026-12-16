@@ -1,6 +1,5 @@
 'use client';
 
-import {useState} from 'react';
 import Delivery from '../components/delivery';
 import Info from '../components/info';
 import Review from '../components/review';
@@ -10,13 +9,10 @@ import Footer from '../components/footer';
 import {useCartStore} from '@/store/cart-store';
 import {useCheckoutStore} from '@/store/checkout-store';
 import useHydrated from '@/hooks/useHydrated';
-import {toast} from 'sonner';
-import {saveTransactionToSupabase} from '../actions/orders';
 
 export default function Checkout() {
-  const [isSubmitting, setIsSubmitting] = useState(true);
-  const {clearCart} = useCartStore();
-  const {deliveryMethod, deliveryInfo, resetCheckout} = useCheckoutStore();
+  const formatCurrency = (amount: number) =>
+    new Intl.NumberFormat('en-NG', { style: 'currency', currency: 'NGN' }).format(amount);
   const step = useCheckoutStore(state => state.step);
   const items = useCartStore(state => state.items);
   const subtotal = useCartStore(state => state.subtotal);
@@ -33,59 +29,6 @@ export default function Checkout() {
   const tax = subTotal * 0.075;
 
   const total = subTotal + deliveryFee + tax;
-
-  const handlePaymentSuccess = async (mockPaymentId: string) => {
-  if (deliveryMethod === 'delivery') {
-    if (
-      !deliveryInfo.address ||
-      !deliveryInfo.city ||
-      !deliveryInfo.postcode
-    ) {
-      toast.error('Please fill out your delivery address components.');
-      return;
-    }
-  }
-
-  if (!deliveryInfo.firstName || !deliveryInfo.phone) {
-    toast.error('Name and phone number fields are required.');
-    return;
-  }
-
-  setIsSubmitting(true);
-
-  // Combine individual name inputs for database text field
-  const payloadDeliveryDetails = {
-    customerName: `${deliveryInfo.firstName} ${deliveryInfo.lastName}`.trim(),
-    deliveryMethod,
-    address: deliveryInfo.address,
-    city: deliveryInfo.city,
-    postcode: deliveryInfo.postcode,
-    phone: deliveryInfo.phone,
-  };
-
-  try {
-    // Send mapped store data to your server component
-    const result = await saveTransactionToSupabase(
-      payloadDeliveryDetails,
-      items,
-      mockPaymentId,
-      total,
-    );
-
-    if (result.success) {
-      toast.success('Payment Successful !!!');
-      await new Promise((resolve) => setTimeout(resolve, 2000));
-      clearCart();
-      resetCheckout(); 
-    } else {
-      toast.error(`Failed to complete database syncing: ${result.error}`);
-    }
-  } catch (err) {
-    toast.error('An unexpected integration error occurred.');
-  } finally {
-    setIsSubmitting(false);
-  }
-};
 
   return (
     <main className="max-w-full bg-[#fff8f1]">
@@ -172,11 +115,7 @@ export default function Checkout() {
           ) : step === 3 ? (
             <Review />
           ) : step === 4 ? (
-            <Payment handlepayment={() => {
-              const randomString = Math.random().toString(36).substring(2, 9);
-              const uniqueId = `ch_${Date.now()}_${randomString}`;
-              handlePaymentSuccess(uniqueId);
-            }} isSubmitting={isSubmitting} />
+            <Payment />
           ) : (
             <Info />
           )}
@@ -218,7 +157,7 @@ export default function Checkout() {
                     </div>
 
                     <div className="text-[#974400] font-bold mt-1.5">
-                      #{(item.price * item.quantity).toFixed(2)}
+                      {formatCurrency(item.price * item.quantity)}
                     </div>
                   </div>
                 </div>
@@ -230,19 +169,19 @@ export default function Checkout() {
           <div className="space-y-2.5 pt-5 border-t border-[#ebe1d3]">
             <div className="flex justify-between text-sm text-[#564338]">
               <span>Subtotal</span>
-              <span className="font-medium">#{subTotal.toFixed(2)}</span>
+              <span className="font-medium">{formatCurrency(subTotal)}</span>
             </div>
 
             <div className="flex justify-between text-sm text-[#564338]">
               <span>Delivery Fee</span>
               <span className="text-[#795900] font-medium">
-                #{deliveryFee.toFixed(2)}
+                {formatCurrency(deliveryFee)}
               </span>
             </div>
 
             <div className="flex justify-between text-sm text-[#564338]">
               <span>Tax (VAT)</span>
-              <span className="font-medium">#{tax.toFixed(2)}</span>
+              <span className="font-medium">{formatCurrency(tax)}</span>
             </div>
 
             <div className="flex justify-between items-baseline pt-4 border-t border-[#ebe1d3]">
@@ -250,7 +189,7 @@ export default function Checkout() {
                 Total
               </span>
               <span className="text-[24px] leading-[1.3] font-semibold text-[#974400]">
-                #{total.toFixed(2)}
+                {formatCurrency(total)}
               </span>
             </div>
           </div>
