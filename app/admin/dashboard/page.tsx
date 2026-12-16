@@ -60,9 +60,7 @@ export default function Dashboard() {
                   inventory
                 </span>
               </div>
-              <span className="text-xs font-bold text-green-700 bg-green-50 px-2.5 py-1 rounded-full">
-                +12%
-              </span>
+              
             </div>
             <p className="text-[#564338] text-xs tracking-wider font-bold font-['Plus_Jakarta_Sans'] uppercase">
               TOTAL PRODUCTS
@@ -91,7 +89,7 @@ export default function Dashboard() {
               LOW STOCK ALERTS
             </p>
             <p className="text-[32px] leading-[1.3] font-semibold font-['Noto_Serif'] text-[#1f1b12] mt-1">
-              18 Items
+              Not tracked
             </p>
           </div>
 
@@ -102,7 +100,7 @@ export default function Dashboard() {
                 WEEKLY REVENUE
               </p>
               <p className="text-4xl md:text-5xl font-['Noto_Serif'] font-bold mt-1 tracking-tight">
-                £42,850.00
+                Not available
               </p>
               <p className="mt-4 flex items-center gap-2 text-sm font-bold bg-white/20 w-fit px-3 py-1.5 rounded-full">
                 <span
@@ -111,7 +109,7 @@ export default function Dashboard() {
                 >
                   trending_up
                 </span>
-                Performance is up 8.4% from last week
+                Order data is not connected yet
               </p>
             </div>
             <div className="opacity-10 absolute -right-4 -bottom-4 group-hover:opacity-15 transition-opacity">
@@ -270,12 +268,12 @@ export default function Dashboard() {
                           {!product.name ? (
                             <div className="flex items-center gap-2 text-stone-500 text-xs font-bold font-['Plus_Jakarta_Sans']">
                               <span className="w-2 h-2 rounded-full bg-stone-400"></span>
-                              OUT OF STOCK
+                              UNAVAILABLE
                             </div>
                           ) : (
                             <div className="flex items-center gap-2 text-green-700 text-xs font-bold font-['Plus_Jakarta_Sans']">
                               <span className="w-2 h-2 rounded-full bg-green-600"></span>
-                              IN STOCK
+                              CATALOGUED
                             </div>
                           )}
                         </td>

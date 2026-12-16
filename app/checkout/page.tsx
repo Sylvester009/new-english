@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import Delivery from '../components/delivery';
 import Info from '../components/info';
 import Review from '../components/review';
@@ -24,11 +25,6 @@ export default function Checkout() {
     return null;
   }
 
-  const deliveryFee = subTotal > 0 ? 8.95 : 0;
-
-  const tax = subTotal * 0.075;
-
-  const total = subTotal + deliveryFee + tax;
 
   return (
     <main className="max-w-full bg-[#fff8f1]">
@@ -139,10 +135,12 @@ export default function Checkout() {
                   key={item.id}
                   className="flex gap-3.5 p-2 -mx-2 rounded-lg hover:bg-[#fcf2e3]/50 transition-colors"
                 >
-                  <div className="w-[72px] h-[72px] rounded-xl overflow-hidden shrink-0 bg-[#ebe1d3] border border-[#ebe1d3]/50">
-                    <img
+                  <div className="relative w-[72px] h-[72px] rounded-xl overflow-hidden shrink-0 bg-[#ebe1d3] border border-[#ebe1d3]/50">
+                    <Image
                       alt={item.name}
-                      className="w-full h-full object-cover"
+                      className="object-cover"
+                      fill
+                      sizes="72px"
                       src={item.image_url}
                     />
                   </div>
@@ -175,21 +173,21 @@ export default function Checkout() {
             <div className="flex justify-between text-sm text-[#564338]">
               <span>Delivery Fee</span>
               <span className="text-[#795900] font-medium">
-                {formatCurrency(deliveryFee)}
+                To be confirmed
               </span>
             </div>
 
             <div className="flex justify-between text-sm text-[#564338]">
               <span>Tax (VAT)</span>
-              <span className="font-medium">{formatCurrency(tax)}</span>
+              <span className="font-medium">Calculated if applicable</span>
             </div>
 
             <div className="flex justify-between items-baseline pt-4 border-t border-[#ebe1d3]">
               <span className="text-[32px] leading-[1.3] font-semibold text-[#1f1b12]">
-                Total
+                Estimated subtotal
               </span>
               <span className="text-[24px] leading-[1.3] font-semibold text-[#974400]">
-                {formatCurrency(total)}
+                {formatCurrency(subTotal)}
               </span>
             </div>
           </div>

@@ -20,8 +20,7 @@ export default function Analytics() {
                 Performance Overview
               </h2>
               <p className="font-['Plus_Jakarta_Sans'] text-lg leading-[1.6] text-[#564338] max-w-2xl">
-                Visualizing the heartbeat of L&apos;Artisan. Growth is sustained
-                through quality and customer devotion.
+                Analytics dashboard preview. Connect order and inventory data before using these metrics for business decisions.
               </p>
             </div>
             <div className="flex items-end gap-3">
@@ -62,7 +61,7 @@ export default function Analytics() {
                 Total Revenue
               </p>
               <h3 className="font-['Noto_Serif'] text-[32px] leading-[1.3] font-semibold text-[#974400]">
-                $124,592.00
+                —
               </h3>
               <div className="flex items-center gap-1 mt-2 text-green-600 font-bold text-sm font-['Plus_Jakarta_Sans']">
                 <span
@@ -89,7 +88,7 @@ export default function Analytics() {
                 Total Orders
               </p>
               <h3 className="font-['Noto_Serif'] text-[32px] leading-[1.3] font-semibold text-[#974400]">
-                3,842
+                —
               </h3>
               <div className="flex items-center gap-1 mt-2 text-green-600 font-bold text-sm font-['Plus_Jakarta_Sans']">
                 <span
@@ -116,7 +115,7 @@ export default function Analytics() {
                 Retention Rate
               </p>
               <h3 className="font-['Noto_Serif'] text-[32px] leading-[1.3] font-semibold text-[#974400]">
-                68.4%
+                —
               </h3>
               <div className="flex items-center gap-1 mt-2 text-orange-600 font-bold text-sm font-['Plus_Jakarta_Sans']">
                 <span
@@ -143,7 +142,7 @@ export default function Analytics() {
                 Avg. Order Value
               </p>
               <h3 className="font-['Noto_Serif'] text-[32px] leading-[1.3] font-semibold text-[#974400]">
-                $32.42
+                —
               </h3>
               <div className="flex items-center gap-1 mt-2 text-green-600 font-bold text-sm font-['Plus_Jakarta_Sans']">
                 <span
