@@ -25,7 +25,7 @@ export default async function Customers() {
               </p>
             </div>
             <div className="flex gap-3">
-              <button className="flex items-center gap-2 px-6 py-3 border-2 border-[#ddc1b3] rounded-xl text-sm leading-[1.2] tracking-wider font-bold font-['Plus_Jakarta_Sans'] text-[#8a7266] hover:bg-[#ebe1d3] active:scale-[0.98] transition-all">
+              <button type="button" disabled className="flex items-center gap-2 px-6 py-3 border-2 border-[#ddc1b3] rounded-xl text-sm leading-[1.2] tracking-wider font-bold font-['Plus_Jakarta_Sans'] text-[#8a7266] hover:bg-[#ebe1d3] active:scale-[0.98] transition-all">
                 <span
                   className="material-symbols-outlined"
                   data-icon="download"
@@ -34,7 +34,7 @@ export default async function Customers() {
                 </span>
                 <span>Export CSV</span>
               </button>
-              <button className="flex items-center gap-2 px-6 py-3 bg-[#93405f] text-white rounded-xl text-sm leading-[1.2] tracking-wider font-bold font-['Plus_Jakarta_Sans'] hover:bg-[#b15878] active:scale-[0.98] transition-all shadow-md">
+              <button type="button" disabled className="flex items-center gap-2 px-6 py-3 bg-[#93405f] text-white rounded-xl text-sm leading-[1.2] tracking-wider font-bold font-['Plus_Jakarta_Sans'] hover:bg-[#b15878] active:scale-[0.98] transition-all shadow-md">
                 <span
                   className="material-symbols-outlined"
                   data-icon="person_add"
@@ -50,7 +50,7 @@ export default async function Customers() {
           <section className="grid grid-cols-1 md:grid-cols-4 gap-4 lg:gap-6">
             <div className="bg-[#ffffff] p-5 lg:p-6 rounded-xl border border-orange-50/50 shadow-sm hover:shadow-md transition-shadow">
               <p className="text-sm leading-[1.2] tracking-wider font-bold font-['Plus_Jakarta_Sans'] text-stone-500 mb-2">
-                TOTAL CUSTOMERS
+                REGISTERED ACCOUNTS
               </p>
               <h3 className="font-['Noto_Serif'] text-3xl font-bold text-[#1f1b12]">
                 {users?.length ?? 0}
@@ -154,7 +154,7 @@ export default async function Customers() {
                       day: 'numeric',
                       year: 'numeric',
                     });
-                    const role = user.role || 'User';
+                    const role = String(user.role || 'Customer').replace(/^./, value => value.toUpperCase());
 
                     // 2. Compute a clean avatar letter fallback from the name
                     const initials = name.charAt(0).toUpperCase();
@@ -210,7 +210,7 @@ export default async function Customers() {
                           </span>
                         </td>
                         <td className="px-6 lg:px-8 py-6 text-right">
-                          <button className="text-stone-400 hover:text-[#974400] transition-colors p-2 rounded-full hover:bg-orange-50">
+                          <button type="button" disabled className="text-stone-400 hover:text-[#974400] transition-colors p-2 rounded-full hover:bg-orange-50">
                             <span
                               className="material-symbols-outlined"
                               data-icon="more_vert"
@@ -244,22 +244,22 @@ export default async function Customers() {
                     chevron_left
                   </span>
                 </button>
-                <button className="px-4 py-2 bg-[#795900] text-white rounded-lg text-sm font-bold font-['Plus_Jakarta_Sans']">
+                <button type="button" disabled className="px-4 py-2 bg-[#795900] text-white rounded-lg text-sm font-bold font-['Plus_Jakarta_Sans']">
                   1
                 </button>
-                <button className="px-4 py-2 hover:bg-[#ebe1d3] text-[#564338] rounded-lg text-sm font-bold font-['Plus_Jakarta_Sans'] transition-colors">
+                <button type="button" disabled className="px-4 py-2 hover:bg-[#ebe1d3] text-[#564338] rounded-lg text-sm font-bold font-['Plus_Jakarta_Sans'] transition-colors">
                   2
                 </button>
-                <button className="px-4 py-2 hover:bg-[#ebe1d3] text-[#564338] rounded-lg text-sm font-bold font-['Plus_Jakarta_Sans'] transition-colors">
+                <button type="button" disabled className="px-4 py-2 hover:bg-[#ebe1d3] text-[#564338] rounded-lg text-sm font-bold font-['Plus_Jakarta_Sans'] transition-colors">
                   3
                 </button>
-                <button className="px-4 py-2 text-stone-400 cursor-default text-sm font-['Plus_Jakarta_Sans']">
+                <button type="button" disabled className="px-4 py-2 text-stone-400 cursor-default text-sm font-['Plus_Jakarta_Sans']">
                   ...
                 </button>
-                <button className="px-4 py-2 hover:bg-[#ebe1d3] text-[#564338] rounded-lg text-sm font-bold font-['Plus_Jakarta_Sans'] transition-colors">
+                <button type="button" disabled className="px-4 py-2 hover:bg-[#ebe1d3] text-[#564338] rounded-lg text-sm font-bold font-['Plus_Jakarta_Sans'] transition-colors">
                   321
                 </button>
-                <button className="p-2 border border-[#ddc1b3] rounded-lg hover:bg-[#ebe1d3] text-[#564338] transition-colors">
+                <button type="button" disabled className="p-2 border border-[#ddc1b3] rounded-lg hover:bg-[#ebe1d3] text-[#564338] transition-colors">
                   <span
                     className="material-symbols-outlined"
                     data-icon="chevron_right"
@@ -282,7 +282,7 @@ export default async function Customers() {
                   Recent data suggests a 15% increase in repeat purchases from
                   your 'Platinum' tier customers in the bakery sector.
                 </p>
-                <button className="px-6 py-3 bg-white text-[#974400] text-sm leading-[1.2] tracking-wider font-bold font-['Plus_Jakarta_Sans'] rounded-xl hover:bg-orange-50 active:scale-[0.98] transition-all">
+                <button type="button" disabled className="px-6 py-3 bg-white text-[#974400] text-sm leading-[1.2] tracking-wider font-bold font-['Plus_Jakarta_Sans'] rounded-xl hover:bg-orange-50 active:scale-[0.98] transition-all">
                   View Full Report
                 </button>
               </div>
@@ -301,7 +301,7 @@ export default async function Customers() {
                 </span>
               </div>
               <div className="grid grid-cols-2 gap-4">
-                <button className="flex flex-col items-center justify-center p-4 bg-white rounded-xl border border-orange-100 hover:border-[#974400] hover:shadow-md active:scale-[0.98] transition-all text-center">
+                <button type="button" disabled className="flex flex-col items-center justify-center p-4 bg-white rounded-xl border border-orange-100 hover:border-[#974400] hover:shadow-md active:scale-[0.98] transition-all text-center">
                   <span
                     className="material-symbols-outlined text-[#974400] mb-2 text-2xl"
                     data-icon="mail"
@@ -312,7 +312,7 @@ export default async function Customers() {
                     Blast Email
                   </span>
                 </button>
-                <button className="flex flex-col items-center justify-center p-4 bg-white rounded-xl border border-orange-100 hover:border-[#974400] hover:shadow-md active:scale-[0.98] transition-all text-center">
+                <button type="button" disabled className="flex flex-col items-center justify-center p-4 bg-white rounded-xl border border-orange-100 hover:border-[#974400] hover:shadow-md active:scale-[0.98] transition-all text-center">
                   <span
                     className="material-symbols-outlined text-[#974400] mb-2 text-2xl"
                     data-icon="loyalty"
@@ -323,7 +323,7 @@ export default async function Customers() {
                     Assign Tier
                   </span>
                 </button>
-                <button className="flex flex-col items-center justify-center p-4 bg-white rounded-xl border border-orange-100 hover:border-[#974400] hover:shadow-md active:scale-[0.98] transition-all text-center">
+                <button type="button" disabled className="flex flex-col items-center justify-center p-4 bg-white rounded-xl border border-orange-100 hover:border-[#974400] hover:shadow-md active:scale-[0.98] transition-all text-center">
                   <span
                     className="material-symbols-outlined text-[#974400] mb-2 text-2xl"
                     data-icon="block"
@@ -334,7 +334,7 @@ export default async function Customers() {
                     Manage Bans
                   </span>
                 </button>
-                <button className="flex flex-col items-center justify-center p-4 bg-white rounded-xl border border-orange-100 hover:border-[#974400] hover:shadow-md active:scale-[0.98] transition-all text-center">
+                <button type="button" disabled className="flex flex-col items-center justify-center p-4 bg-white rounded-xl border border-orange-100 hover:border-[#974400] hover:shadow-md active:scale-[0.98] transition-all text-center">
                   <span
                     className="material-symbols-outlined text-[#974400] mb-2 text-2xl"
                     data-icon="auto_awesome"

@@ -1,18 +1,29 @@
-import 'server-only'
-import { createAdminClient } from './admin'
+import 'server-only';
+import { createAdminClient } from './admin';
 
 export async function getAllSystemUsers() {
-  // Use the admin client to bypass security boundaries safely on the server
-  const supabaseAdmin = await createAdminClient()
-
-  // Access the administrative listUsers management endpoint
-  const { data: { users }, error } = await supabaseAdmin.auth.admin.listUsers()
+  const supabaseAdmin = await createAdminClient();
+  const { data: { users }, error } = await supabaseAdmin.auth.admin.listUsers();
 
   if (error) {
-    console.error('Error fetching system users:', error.message)
-    return []
+    console.error('Error fetching system users:', error.message);
+    return [];
   }
 
-  // Returns array of objects containing emails, system metadata, login timestamps, etc.
-  return users 
+  const { data: profiles, error: profilesError } = await supabaseAdmin
+    .from('profiles')
+    .select('id, role');
+
+  if (profilesError) {
+    console.error('Error fetching customer roles:', profilesError.message);
+  }
+
+  const rolesByUserId = new Map(
+    (profiles ?? []).map(profile => [profile.id, profile.role])
+  );
+
+  return users.map(user => ({
+    ...user,
+    role: rolesByUserId.get(user.id) || 'customer',
+  }));
 }

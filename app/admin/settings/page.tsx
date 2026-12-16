@@ -24,6 +24,10 @@ export default function Settings() {
             </p>
           </header>
 
+          <div role="status" className="mb-8 rounded-xl border border-amber-200 bg-amber-50 px-5 py-4 text-sm leading-6 text-amber-900">
+            This settings screen is currently a preview. Store details, shipping zones and payment-provider settings are not saved yet.
+          </div>
+
           <div className="grid grid-cols-12 gap-6 lg:gap-8">
             {/* Store Information Section */}
             <section className="col-span-12 lg:col-span-8 space-y-6">
@@ -41,11 +45,11 @@ export default function Settings() {
                       Store Information
                     </h3>
                   </div>
-                  <button className="bg-[#974400] text-white text-sm leading-[1.2] tracking-[0.05em] font-bold font-['Plus_Jakarta_Sans'] px-6 py-2.5 rounded-xl shadow hover:bg-[#bb5808] active:scale-[0.98] transition-all">
-                    Save Changes
+                  <button type="button" disabled className="bg-[#974400] text-white text-sm leading-[1.2] tracking-[0.05em] font-bold font-['Plus_Jakarta_Sans'] px-6 py-2.5 rounded-xl shadow hover:bg-[#bb5808] active:scale-[0.98] transition-all">
+                    Saving not available
                   </button>
                 </div>
-                <form className="grid grid-cols-2 gap-5">
+                <form onSubmit={event => event.preventDefault()} className="grid grid-cols-2 gap-5">
                   <div className="col-span-2">
                     <label className="block text-xs tracking-[0.05em] font-bold font-['Plus_Jakarta_Sans'] text-[#564338] uppercase mb-2">
                       Store Name
@@ -53,7 +57,7 @@ export default function Settings() {
                     <input
                       className="w-full bg-white border-2 border-[#ddc1b3] rounded-xl p-3.5 font-['Plus_Jakarta_Sans'] text-base leading-[1.5] focus:border-[#fcc340] focus:ring-4 focus:ring-[#fcc340]/10 transition-all outline-none"
                       type="text"
-                      defaultValue="New English Artisan Bakery"
+                      defaultValue="New English Bakery & Superstores"
                     />
                   </div>
                   <div className="col-span-1">
@@ -63,7 +67,7 @@ export default function Settings() {
                     <input
                       className="w-full bg-white border-2 border-[#ddc1b3] rounded-xl p-3.5 font-['Plus_Jakarta_Sans'] text-base leading-[1.5] focus:border-[#fcc340] focus:ring-4 focus:ring-[#fcc340]/10 transition-all outline-none"
                       type="email"
-                      defaultValue="hello@newenglish.com"
+                      placeholder="Support email not configured"
                     />
                   </div>
                   <div className="col-span-1">
@@ -73,7 +77,7 @@ export default function Settings() {
                     <input
                       className="w-full bg-white border-2 border-[#ddc1b3] rounded-xl p-3.5 font-['Plus_Jakarta_Sans'] text-base leading-[1.5] focus:border-[#fcc340] focus:ring-4 focus:ring-[#fcc340]/10 transition-all outline-none"
                       type="tel"
-                      defaultValue="+44 20 7946 0958"
+                      placeholder="Store phone not configured"
                     />
                   </div>
                   <div className="col-span-2">
@@ -83,7 +87,7 @@ export default function Settings() {
                     <textarea
                       className="w-full bg-white border-2 border-[#ddc1b3] rounded-xl p-3.5 font-['Plus_Jakarta_Sans'] text-base leading-[1.5] focus:border-[#fcc340] focus:ring-4 focus:ring-[#fcc340]/10 transition-all outline-none resize-none"
                       rows={4}
-                      defaultValue="Traditional European techniques meeting modern seasonal ingredients. Our kitchen is dedicated to the craft of slow-fermented breads and heritage grains."
+                      placeholder="Add a short description of your store."
                     />
                   </div>
                 </form>
@@ -103,8 +107,8 @@ export default function Settings() {
                       Shipping Zones
                     </h3>
                   </div>
-                  <button className="border-2 border-[#fcc340] text-[#795900] text-sm leading-[1.2] tracking-[0.05em] font-bold font-['Plus_Jakarta_Sans'] px-6 py-2.5 rounded-xl hover:bg-[#fcc340]/10 active:scale-[0.98] transition-all">
-                    Add Zone
+                  <button type="button" disabled className="border-2 border-[#fcc340] text-[#795900] text-sm leading-[1.2] tracking-[0.05em] font-bold font-['Plus_Jakarta_Sans'] px-6 py-2.5 rounded-xl hover:bg-[#fcc340]/10 active:scale-[0.98] transition-all">
+                    Zone setup unavailable
                   </button>
                 </div>
                 <div className="space-y-4">
@@ -120,18 +124,18 @@ export default function Settings() {
                       </div>
                       <div>
                         <h4 className="font-['Noto_Serif'] text-lg leading-[1.4] font-semibold text-[#1f1b12]">
-                          Local Delivery (London)
+                          Local Delivery (Ibadan)
                         </h4>
                         <p className="text-xs text-[#564338] uppercase font-bold font-['Plus_Jakarta_Sans'] tracking-[0.05em] mt-0.5">
-                          Zone 1-4 • Same Day Available
+                          Delivery coverage not configured
                         </p>
                       </div>
                     </div>
                     <div className="flex items-center gap-4 sm:gap-6">
                       <span className="bg-[#93405f]/10 text-[#93405f] px-3 py-1 rounded-full text-xs font-bold font-['Plus_Jakarta_Sans']">
-                        £5.00 Flat Rate
+                        Rate not configured
                       </span>
-                      <button className="text-[#564338] hover:text-[#974400] transition-colors p-2 rounded-full hover:bg-white/50">
+                      <button type="button" disabled className="text-[#564338] hover:text-[#974400] transition-colors p-2 rounded-full hover:bg-white/50">
                         <span
                           className="material-symbols-outlined"
                           data-icon="edit"
@@ -153,18 +157,18 @@ export default function Settings() {
                       </div>
                       <div>
                         <h4 className="font-['Noto_Serif'] text-lg leading-[1.4] font-semibold text-[#1f1b12]">
-                          International Mainland
+                          Additional Delivery Zones
                         </h4>
                         <p className="text-xs text-[#564338] uppercase font-bold font-['Plus_Jakarta_Sans'] tracking-[0.05em] mt-0.5">
-                          Europe • 3-5 Working Days
+                          Additional zones not configured
                         </p>
                       </div>
                     </div>
                     <div className="flex items-center gap-4 sm:gap-6">
                       <span className="bg-[#93405f]/10 text-[#93405f] px-3 py-1 rounded-full text-xs font-bold font-['Plus_Jakarta_Sans']">
-                        Weight Based
+                        Rate not configured
                       </span>
-                      <button className="text-[#564338] hover:text-[#974400] transition-colors p-2 rounded-full hover:bg-white/50">
+                      <button type="button" disabled className="text-[#564338] hover:text-[#974400] transition-colors p-2 rounded-full hover:bg-white/50">
                         <span
                           className="material-symbols-outlined"
                           data-icon="edit"
@@ -203,7 +207,7 @@ export default function Settings() {
                         account_balance
                       </span>
                       <span className="text-sm leading-[1.2] tracking-[0.05em] font-bold font-['Plus_Jakarta_Sans'] text-[#1f1b12]">
-                        Stripe Connect
+                        Primary Payment Provider
                       </span>
                     </div>
                     <div className="w-10 h-5 bg-[#974400] rounded-full relative cursor-pointer">
@@ -219,7 +223,7 @@ export default function Settings() {
                         credit_card
                       </span>
                       <span className="text-sm leading-[1.2] tracking-[0.05em] font-bold font-['Plus_Jakarta_Sans'] text-[#1f1b12]">
-                        PayPal Business
+                        Alternative Payment Provider
                       </span>
                     </div>
                     <div className="w-10 h-5 bg-[#564338]/30 rounded-full relative cursor-pointer">
@@ -227,7 +231,7 @@ export default function Settings() {
                     </div>
                   </div>
                 </div>
-                <button className="w-full mt-6 py-3 border-2 border-dashed border-[#ddc1b3] text-[#564338] text-xs font-bold font-['Plus_Jakarta_Sans'] rounded-xl hover:border-[#974400] hover:text-[#974400] transition-all">
+                <button type="button" disabled className="w-full mt-6 py-3 border-2 border-dashed border-[#ddc1b3] text-[#564338] text-xs font-bold font-['Plus_Jakarta_Sans'] rounded-xl hover:border-[#974400] hover:text-[#974400] transition-all">
                   + CONFIGURE NEW GATEWAY
                 </button>
               </div>
@@ -293,7 +297,7 @@ export default function Settings() {
                   ))}
                 </div>
                 <hr className="my-6 border-[#ddc1b3]/30" />
-                <button className="w-full flex items-center justify-center gap-2 text-[#974400] text-sm font-bold font-['Plus_Jakarta_Sans'] hover:underline active:scale-[0.98] transition-all">
+                <button type="button" disabled className="w-full flex items-center justify-center gap-2 text-[#974400] text-sm font-bold font-['Plus_Jakarta_Sans'] hover:underline active:scale-[0.98] transition-all">
                   <span
                     className="material-symbols-outlined text-lg"
                     data-icon="group_add"
@@ -309,7 +313,7 @@ export default function Settings() {
                 <h4 className="text-sm leading-[1.2] tracking-[0.1em] font-bold font-['Plus_Jakarta_Sans'] text-[#ba1a1a] uppercase mb-4">
                   Danger Zone
                 </h4>
-                <button className="w-full text-left p-3 rounded-xl border border-[#ba1a1a]/30 text-[#ba1a1a] hover:bg-[#ba1a1a] hover:text-white active:scale-[0.98] transition-all font-['Plus_Jakarta_Sans'] text-sm font-bold">
+                <button type="button" disabled className="w-full text-left p-3 rounded-xl border border-[#ba1a1a]/30 text-[#ba1a1a] hover:bg-[#ba1a1a] hover:text-white active:scale-[0.98] transition-all font-['Plus_Jakarta_Sans'] text-sm font-bold">
                   <div className="flex items-center gap-2">
                     <span
                       className="material-symbols-outlined"
