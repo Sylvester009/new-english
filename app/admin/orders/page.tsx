@@ -26,6 +26,8 @@ export default function Orders() {
   const [filteredOrders, setFilteredOrders] = useState<Order[]>([]);
   const [activeTab, setActiveTab] = useState<TabType>('all');
   const [isLoading, setIsLoading] = useState(true);
+  const [loadError, setLoadError] = useState<string | null>(null);
+  const [dateRange, setDateRange] = useState<'7' | '30' | 'month' | 'all'>('7');
 
   useEffect(() => {
     async function fetchOrders() {
@@ -41,8 +43,10 @@ export default function Orders() {
           setOrders(data as Order[]);
           setFilteredOrders(data as Order[]);
         }
-      } catch (err: any) {
-        console.error('Error loading analytics from Supabase:', err.message);
+      } catch (err) {
+        const message = err instanceof Error ? err.message : 'Unable to load orders.';
+        setLoadError(message);
+        console.error('Error loading orders:', message);
       } finally {
         setIsLoading(false);
       }
@@ -50,29 +54,51 @@ export default function Orders() {
     fetchOrders();
   }, []);
 
-  // Filter list items down when clicking interactive tabs
   useEffect(() => {
-    if (activeTab === 'all') {
-      setFilteredOrders(orders);
-    } else {
-      setFilteredOrders(
-        orders.filter(
-          order =>
-            order.payment_status.toLowerCase() === activeTab.toLowerCase(),
-        ),
-      );
-    }
-  }, [activeTab, orders]);
+    const now = new Date();
+    let cutoff: Date | null = null;
+    if (dateRange === '7') cutoff = new Date(now.getTime() - 7 * 86400000);
+    if (dateRange === '30') cutoff = new Date(now.getTime() - 30 * 86400000);
+    if (dateRange === 'month') cutoff = new Date(now.getFullYear(), now.getMonth(), 1);
 
-  // Compute live metric totals for Bento stats cards
+    setFilteredOrders(orders.filter(order => {
+      const status = (order.payment_status || '').toLowerCase();
+      const matchesStatus = activeTab === 'all' || status === activeTab;
+      const createdAt = new Date(order.created_at);
+      const matchesDate = !cutoff || (Number.isFinite(createdAt.getTime()) && createdAt >= cutoff);
+      return matchesStatus && matchesDate;
+    }));
+  }, [activeTab, dateRange, orders]);
+
   const totalOrdersCount = orders.length;
-  const pendingCount = orders.filter(
-    o => o.payment_status.toLowerCase() === 'pending',
-  ).length;
-  const totalRevenue = orders.reduce(
-    (sum, order) => sum + Number(order.total_amount),
-    0,
-  );
+  const pendingCount = orders.filter(order => (order.payment_status || '').toLowerCase() === 'pending').length;
+  const totalRevenue = orders
+    .filter(order => (order.payment_status || '').toLowerCase() === 'paid')
+    .reduce((sum, order) => {
+      const amount = Number(order.total_amount);
+      return sum + (Number.isFinite(amount) && amount > 0 ? amount : 0);
+    }, 0);
+  const formatCurrency = (amount: number) =>
+    new Intl.NumberFormat('en-NG', { style: 'currency', currency: 'NGN' }).format(amount);
+
+  function exportOrders() {
+    const rows = [
+      ['Order ID', 'Customer', 'Phone', 'Delivery Method', 'Address', 'City', 'Postcode', 'Date', 'Amount (NGN)', 'Payment Status', 'Payment Reference'],
+      ...filteredOrders.map(order => [
+        order.id, order.customer_name, order.phone_number, order.delivery_method,
+        order.street_address || '', order.city || '', order.postcode || '',
+        order.created_at, String(order.total_amount), order.payment_status, order.payment_id || '',
+      ]),
+    ];
+    const csv = rows.map(row => row.map(value => '"' + String(value ?? '').replace(/"/g, '""') + '"').join(',')).join('\r\n');
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 'new-english-orders-' + new Date().toISOString().slice(0, 10) + '.csv';
+    link.click();
+    URL.revokeObjectURL(url);
+  }
 
   return (
     <>
@@ -98,18 +124,18 @@ export default function Orders() {
                 <label className="text-[10px] font-bold uppercase tracking-[0.1em] text-[#8a7266] font-['Plus_Jakarta_Sans']">
                   Date Range
                 </label>
-                <select className="bg-[#fff8f1] border-2 border-orange-100 rounded-xl px-4 py-2.5 text-sm leading-[1.2] tracking-[0.05em] font-bold font-['Plus_Jakarta_Sans'] focus:border-[#bb5808] outline-none cursor-pointer">
-                  <option>Last 7 Days</option>
-                  <option>Last 30 Days</option>
-                  <option>This Month</option>
-                  <option>Custom Range</option>
+                <select value={dateRange} onChange={event => setDateRange(event.target.value as typeof dateRange)} className="bg-[#fff8f1] border-2 border-orange-100 rounded-xl px-4 py-2.5 text-sm leading-[1.2] tracking-[0.05em] font-bold font-['Plus_Jakarta_Sans'] focus:border-[#bb5808] outline-none cursor-pointer">
+                  <option value="7">Last 7 Days</option>
+                  <option value="30">Last 30 Days</option>
+                  <option value="month">This Month</option>
+                  <option value="all">All Time</option>
                 </select>
               </div>
               <div className="flex flex-col gap-1">
                 <label className="text-[10px] font-bold uppercase tracking-[0.1em] text-[#8a7266] font-['Plus_Jakarta_Sans']">
                   Quick Action
                 </label>
-                <button className="flex items-center gap-2 bg-[#fcc340] text-[#6f5100] px-6 py-2.5 rounded-xl text-sm leading-[1.2] tracking-[0.05em] font-bold font-['Plus_Jakarta_Sans'] hover:brightness-105 active:scale-[0.98] transition-all">
+                <button type="button" onClick={exportOrders} disabled={filteredOrders.length === 0} className="flex items-center gap-2 bg-[#fcc340] text-[#6f5100] px-6 py-2.5 rounded-xl text-sm leading-[1.2] tracking-[0.05em] font-bold font-['Plus_Jakarta_Sans'] hover:brightness-105 active:scale-[0.98] transition-all">
                   <span className="material-symbols-outlined text-lg">
                     download
                   </span>
@@ -151,7 +177,7 @@ export default function Orders() {
                 <h3 className="text-3xl font-bold text-[#1f1b12] font-['Noto_Serif']">
                   {isLoading
                     ? '...'
-                    : `$${totalRevenue.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})}`}
+                    : formatCurrency(totalRevenue)}
                 </h3>
                 <p className="text-xs text-[#564338] mt-2 font-medium font-['Plus_Jakarta_Sans']">
                   Calculated straight from settled payments
@@ -216,6 +242,8 @@ export default function Orders() {
                         Loading database transactions...
                       </td>
                     </tr>
+                  ) : loadError ? (
+                    <tr><td colSpan={6} className="px-6 py-10 text-center text-sm text-red-700">Could not load orders: {loadError}</td></tr>
                   ) : filteredOrders.length === 0 ? (
                     <tr>
                       <td
@@ -281,22 +309,22 @@ export default function Orders() {
 
                         {/* Order Price Target */}
                         <td className="px-6 py-5 text-sm font-extrabold font-['Plus_Jakarta_Sans'] text-[#1f1b12]">
-                          ${Number(order.total_amount).toFixed(2)}
+                          {formatCurrency(Number(order.total_amount) || 0)}
                         </td>
 
                         {/* Status Badge Pills */}
                         <td className="px-6 py-5">
                           <span
                             className={`inline-block px-3 py-1 rounded-full text-[10px] tracking-wider font-extrabold font-['Plus_Jakarta_Sans'] uppercase ${
-                              order.payment_status.toLowerCase() === 'paid'
+                              (order.payment_status || '').toLowerCase() === 'paid'
                                 ? 'bg-emerald-50 text-emerald-800 border border-emerald-200'
-                                : order.payment_status.toLowerCase() ===
+                                : (order.payment_status || '').toLowerCase() ===
                                     'shipped'
                                   ? 'bg-blue-50 text-blue-800 border border-blue-200'
                                   : 'bg-amber-50 text-amber-800 border border-amber-200'
                             }`}
                           >
-                            {order.payment_status}
+                            {order.payment_status || 'Unknown'}
                           </span>
                         </td>
                       </tr>
