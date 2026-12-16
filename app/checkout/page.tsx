@@ -136,13 +136,11 @@ export default function Checkout() {
                   className="flex gap-3.5 p-2 -mx-2 rounded-lg hover:bg-[#fcf2e3]/50 transition-colors"
                 >
                   <div className="relative w-[72px] h-[72px] rounded-xl overflow-hidden shrink-0 bg-[#ebe1d3] border border-[#ebe1d3]/50">
-                    <Image
-                      alt={item.name}
-                      className="object-cover"
-                      fill
-                      sizes="72px"
-                      src={item.image_url}
-                    />
+                    {item.image_url ? (
+                      <Image alt={item.name} className="object-cover" fill sizes="72px" src={item.image_url} />
+                    ) : (
+                      <div className="flex h-full items-center justify-center text-[10px] text-[#8a7266]">No image</div>
+                    )}
                   </div>
 
                   <div className="flex-1 min-w-0">

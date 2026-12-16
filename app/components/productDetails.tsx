@@ -71,15 +71,19 @@ export default function ProductDetails({
           {/* Gallery - Optimized Images */}
           <div className="lg:col-span-7">
             <div className="relative aspect-4/5 rounded-2xl overflow-hidden shadow-sm border border-[#ebe1d3]/50 bg-[#fcf2e3]">
-              <Image
-                src={product.image_url}
-                alt={product.name}
-                fill
-                sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                className="object-cover hover:scale-105 transition-transform duration-700"
-                priority // Priority for main product image
-                quality={85}
-              />
+              {product.image_url ? (
+                <Image
+                  src={product.image_url}
+                  alt={product.name}
+                  fill
+                  sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                  className="object-cover hover:scale-105 transition-transform duration-700"
+                  priority
+                  quality={85}
+                />
+              ) : (
+                <div className="flex h-full items-center justify-center text-sm text-[#8a7266]">Product image unavailable</div>
+              )}
             </div>
           </div>
 
@@ -198,13 +202,17 @@ export default function ProductDetails({
                   className="bg-[#ffffff] rounded-xl border border-[#ddc1b3]/50 p-4 shadow-sm hover:shadow-md transition-all group"
                 >
                   <div className="relative aspect-square rounded-lg overflow-hidden mb-4 bg-[#f6edde]">
-                    <Image
-                      fill
-                      sizes="(max-width: 768px) 50vw, 25vw"
-                      className="object-cover group-hover:scale-105 transition-transform duration-500"
-                      src={item.image_url}
-                      alt={item.name}
-                    />
+                    {item.image_url ? (
+                      <Image
+                        fill
+                        sizes="(max-width: 768px) 50vw, 25vw"
+                        className="object-cover group-hover:scale-105 transition-transform duration-500"
+                        src={item.image_url}
+                        alt={item.name}
+                      />
+                    ) : (
+                      <div className="flex h-full items-center justify-center text-xs text-[#8a7266]">Image unavailable</div>
+                    )}
                   </div>
                   <h4 className="font-['Noto_Serif'] text-lg font-semibold text-[#1f1b12] mb-1">
                     {item.name}
