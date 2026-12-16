@@ -5,25 +5,29 @@ import DashboardHeader from '../components/header';
 import Sidebar from '../components/sidebar';
 import {deleteProduct, getProducts} from '@/app/actions/product';
 import AddProductForm from '../components/addproduct';
+import type { Product } from '@/types/product';
+import { toast } from 'sonner';
 
 export default function Dashboard() {
-  const [products, setProducts] = useState<any[]>([]);
+  const [products, setProducts] = useState<Product[]>([]);
   const [loading, setLoading] = useState(true);
-  const [editingProduct, setEditingProduct] = useState<any | null>(null);
-
-  async function loadProducts() {
-    try {
-      const data = await getProducts();
-      setProducts(data);
-    } catch (err: any) {
-      console.error(err.message);
-    } finally {
-      setLoading(false);
-    }
-  }
+  const [editingProduct, setEditingProduct] = useState<Product | null>(null);
 
   useEffect(() => {
-    loadProducts();
+    let active = true;
+
+    getProducts()
+      .then(data => {
+        if (active) setProducts(data as Product[]);
+      })
+      .catch(error => {
+        if (active) toast.error(error instanceof Error ? error.message : 'Unable to load products.');
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+
+    return () => { active = false; };
   }, []);
 
   async function handleDelete(id: string) {
@@ -33,8 +37,8 @@ export default function Dashboard() {
       await deleteProduct(id);
       // Optimistically update client UI state array instantly
       setProducts(prev => prev.filter(p => p.id !== id));
-    } catch (err: any) {
-      alert(`Delete failed: ${err.message}`);
+    } catch (error) {
+      toast.error(error instanceof Error ? error.message : 'Delete failed.');
     }
   }
 

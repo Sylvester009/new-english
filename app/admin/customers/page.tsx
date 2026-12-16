@@ -279,8 +279,7 @@ export default async function Customers() {
                   Customer Insights
                 </h4>
                 <p className="font-['Plus_Jakarta_Sans'] text-base leading-normal opacity-90 max-w-md mb-6">
-                  Recent data suggests a 15% increase in repeat purchases from
-                  your 'Platinum' tier customers in the bakery sector.
+                  Purchase and loyalty insights will appear here when order history is connected.
                 </p>
                 <button type="button" disabled className="px-6 py-3 bg-white text-[#974400] text-sm leading-[1.2] tracking-wider font-bold font-['Plus_Jakarta_Sans'] rounded-xl hover:bg-orange-50 active:scale-[0.98] transition-all">
                   View Full Report

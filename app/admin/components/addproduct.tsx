@@ -7,8 +7,18 @@ import {UploadCloud, X} from 'lucide-react';
 import {useState} from 'react';
 import {toast} from 'sonner';
 
+type EditableProduct = {
+  id: string;
+  name: string;
+  description?: string | null;
+  image_url?: string | null;
+  price: number;
+  category: string;
+  tags?: string[] | null;
+};
+
 interface ProductFormProps {
-  productToEdit?: any | null;
+  productToEdit?: EditableProduct | null;
   onSuccess?: () => void;
   onCancel?: () => void;
 }
@@ -48,7 +58,7 @@ export default function AddProductForm({ productToEdit, onSuccess, onCancel }: P
         tags: String(formData.get('tags') || '').split(',').map(tag => tag.trim()).filter(Boolean),
       };
 
-      if (isEditing) {
+      if (productToEdit) {
         await updateProduct(productToEdit.id, productPayload);
         toast.success('Product updated successfully.');
       } else {
@@ -69,7 +79,7 @@ export default function AddProductForm({ productToEdit, onSuccess, onCancel }: P
     <form onSubmit={handleSubmit} className="space-y-4 text-sm text-gray-800">
       <div className="flex justify-between items-center">
         <h2 className="text-lg font-bold text-[#974400]">
-          {isEditing ? `Edit: ${productToEdit.name}` : 'Add New Product'}
+          {isEditing ? `Edit: ${productToEdit?.name}` : 'Add New Product'}
         </h2>
         {onCancel && (
           <button type="button" onClick={onCancel} className="text-stone-400 hover:text-stone-600 p-1" aria-label="Close product form">
