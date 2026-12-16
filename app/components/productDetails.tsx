@@ -241,99 +241,14 @@ export default function ProductDetails({
           </section>
         )}
 
-        {/* Customer Reviews Section */}
-        <section className="mt-16 bg-[#fcf2e3] rounded-3xl p-6 lg:p-8 border border-[#ddc1b3]/50">
-          <div className="flex flex-col md:flex-row gap-8 lg:gap-16">
-            <div className="md:w-1/3">
-              <h2 className="font-['Noto_Serif'] text-[48px] leading-[1.2] tracking-[-0.02em] font-bold text-[#974400]">
-                Community Voice
-              </h2>
-              <div className="flex items-center gap-4 mt-4">
-                <span className="text-5xl font-['Noto_Serif'] font-bold text-[#1f1b12]">
-                  4.9
-                </span>
-                <div>
-                  <div className="flex text-[#fcc340]">
-                    {[...Array(5)].map((_, i) => (
-                      <span
-                        key={i}
-                        className="material-symbols-outlined material-symbols-filled"
-                      >
-                        star
-                      </span>
-                    ))}
-                  </div>
-                  <p className="text-sm font-bold font-['Plus_Jakarta_Sans'] text-[#564338]">
-                    Based on 120 reviews
-                  </p>
-                </div>
-              </div>
-              <button className="mt-8 w-full border-2 border-[#974400] text-[#974400] py-3 rounded-xl font-bold font-['Plus_Jakarta_Sans'] hover:bg-[#974400] hover:text-white active:scale-[0.98] transition-all">
-                Write a Review
-              </button>
-            </div>
-            <div className="md:w-2/3 space-y-6">
-              {/* Review 1 */}
-              <div className="border-b border-[#ddc1b3]/50 pb-6">
-                <div className="flex justify-between items-start mb-2">
-                  <div>
-                    <h4 className="font-bold text-[#974400] font-['Plus_Jakarta_Sans']">
-                      Eleanor M.
-                    </h4>
-                    <div className="flex text-[#bb5808] scale-75 origin-left">
-                      {[...Array(5)].map((_, i) => (
-                        <span
-                          key={i}
-                          className="material-symbols-outlined material-symbols-filled text-sm"
-                        >
-                          star
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                  <span className="text-sm font-medium font-['Plus_Jakarta_Sans'] text-[#564338]">
-                    2 days ago
-                  </span>
-                </div>
-                <p className="font-['Plus_Jakarta_Sans'] text-base leading-normal text-[#564338] italic">
-                  &ldquo;The crust on this sourdough is unlike anything
-                  I&apos;ve found outside of London. Perfectly charred and the
-                  interior stays moist for days. My new weekly essential.&rdquo;
-                </p>
-              </div>
-              {/* Review 2 */}
-              <div className="pb-6">
-                <div className="flex justify-between items-start mb-2">
-                  <div>
-                    <h4 className="font-bold text-[#974400] font-['Plus_Jakarta_Sans']">
-                      Thomas H.
-                    </h4>
-                    <div className="flex text-[#bb5808] scale-75 origin-left">
-                      {[...Array(4)].map((_, i) => (
-                        <span
-                          key={i}
-                          className="material-symbols-outlined material-symbols-filled text-sm"
-                        >
-                          star
-                        </span>
-                      ))}
-                      <span className="material-symbols-outlined text-sm">
-                        star
-                      </span>
-                    </div>
-                  </div>
-                  <span className="text-sm font-medium font-['Plus_Jakarta_Sans'] text-[#564338]">
-                    1 week ago
-                  </span>
-                </div>
-                <p className="font-['Plus_Jakarta_Sans'] text-base leading-normal text-[#564338] italic">
-                  &ldquo;Outstanding tang and beautiful crumb. It pairs
-                  perfectly with just about anything. I only wish it didn&apos;t
-                  sell out so quickly in the mornings!&rdquo;
-                </p>
-              </div>
-            </div>
-          </div>
+        <section className="mt-16 rounded-3xl border border-[#ddc1b3]/50 bg-[#fcf2e3] p-6 lg:p-8">
+          <h2 className="font-['Noto_Serif'] text-2xl font-semibold text-[#974400]">
+            Need help choosing?
+          </h2>
+          <p className="mt-2 max-w-2xl text-sm leading-7 text-[#564338]">
+            Contact the store team if you need more information about this product,
+            availability, or delivery before placing your order.
+          </p>
         </section>
       </main>
 
