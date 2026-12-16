@@ -1,7 +1,7 @@
 'use client';
 
 import {useEffect, useState} from 'react';
-import {createClient} from '@/lib/supabase/client';
+import {getOrdersForAdmin} from '@/app/actions/orders';
 import Sidebar from '../components/sidebar';
 import TopAppBar from '../components/top-appbar';
 
@@ -33,16 +33,9 @@ export default function Orders() {
     async function fetchOrders() {
       try {
         setIsLoading(true);
-        const {data, error} = await createClient()
-          .from('orders')
-          .select('*')
-          .order('created_at', {ascending: false});
-
-        if (error) throw error;
-        if (data) {
-          setOrders(data as Order[]);
-          setFilteredOrders(data as Order[]);
-        }
+        const data = await getOrdersForAdmin();
+        setOrders(data as Order[]);
+        setFilteredOrders(data as Order[]);
       } catch (err) {
         const message = err instanceof Error ? err.message : 'Unable to load orders.';
         setLoadError(message);
