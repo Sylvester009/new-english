@@ -1,59 +1,54 @@
-"use client"
+'use client';
 
-import { useState, useEffect } from 'react'
-import { createClient } from '@/lib/supabase/client'
+import { useEffect, useState } from 'react';
+import { createClient } from '@/lib/supabase/client';
+import type { Product } from '@/types/product';
 
 interface UseProductsProps {
-  category: string
-  search: string
-  initialData?: any[]
+  category: string;
+  search: string;
 }
 
 export function useProducts({ category, search }: UseProductsProps) {
-  const [products, setProducts] = useState<any[]>([])
-  const [isLoading, setIsLoading] = useState(true)
-  const [error, setError] = useState<string | null>(null)
+  const [products, setProducts] = useState<Product[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    const supabase = createClient()
+    let active = true;
 
     async function fetchProducts() {
-      setIsLoading(true)
-      setError(null)
+      setIsLoading(true);
+      setError(null);
 
       try {
-        // 1. Initialize your Supabase base query pointing to products
-        let query = supabase.from('products').select('*')
+        const supabase = createClient();
+        let query = supabase.from('products').select('*');
 
-        // 2. Apply category filters dynamically if specified
         if (category && category !== 'all') {
-          query = query.eq('category', category)
+          query = query.eq('category', category);
+        }
+        if (search.trim()) {
+          query = query.ilike('name', `%${search.trim()}%`);
         }
 
-        // 3. Apply search filters across titles if specified
-        if (search) {
-          query = query.ilike('name', `%${search}%`)
+        const { data, error: queryError } = await query.order('created_at', { ascending: false });
+        if (queryError) throw new Error(queryError.message);
+
+        if (active) setProducts((data ?? []) as Product[]);
+      } catch (cause) {
+        if (active) {
+          setError(cause instanceof Error ? cause.message : 'Unable to load products.');
+          setProducts([]);
         }
-
-        // 4. Sort items cleanly by arrival date
-        query = query.order('created_at', { ascending: false })
-
-        const { data, error: supabaseError } = await query
-
-        if (supabaseError) {
-          throw new Error(supabaseError.message)
-        }
-
-        setProducts(data || [])
-      } catch (err: any) {
-        setError(err.message || 'An error occurred while fetching products.')
       } finally {
-        setIsLoading(false)
+        if (active) setIsLoading(false);
       }
     }
 
-    fetchProducts()
-  }, [category, search]) // Triggers automatic re-fetching when inputs change
+    void fetchProducts();
+    return () => { active = false; };
+  }, [category, search]);
 
-  return { products, isLoading, error }
+  return { products, isLoading, error };
 }

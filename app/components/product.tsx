@@ -1,10 +1,9 @@
 'use client';
 
-import {ProductType} from '../data';
+import type { ProductType } from '../data';
 import Link from 'next/link';
 import Image from 'next/image';
 import {useProducts} from '@/hooks/useProducts';
-import localProducts from '@/data/products.json';
 import {useCartStore} from '@/store/cart-store';
 
 type ProductListProps = {
@@ -12,19 +11,18 @@ type ProductListProps = {
   search: string;
 };
 
-export const revalidate = 60;
-
 export default function ProductList({productType, search}: ProductListProps) {
   const {products, isLoading, error} = useProducts({
     category: productType,
     search,
   });
-
   const addToCart = useCartStore(state => state.addToCart);
+  const formatCurrency = (amount: number) =>
+    new Intl.NumberFormat('en-NG', { style: 'currency', currency: 'NGN' }).format(Number(amount) || 0);
 
   if (isLoading) {
     return (
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-[24px]">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-[24px]" aria-label="Loading products">
         {Array.from({length: 6}).map((_, i) => (
           <div key={i} className="bg-white rounded-xl p-4 animate-pulse">
             <div className="h-40 bg-gray-200 rounded-lg mb-4" />
@@ -38,15 +36,10 @@ export default function ProductList({productType, search}: ProductListProps) {
 
   if (error) {
     return (
-      <div className="flex flex-col items-center justify-center py-20 text-center">
-        <p className="text-lg font-semibold text-red-600">
-          Error loading products
-        </p>
-        <p className="text-sm text-gray-400 mt-2">{error}</p>
-        <button
-          onClick={() => window.location.reload()}
-          className="mt-4 px-4 py-2 bg-[#974400] text-white rounded-lg hover:opacity-90"
-        >
+      <div className="flex flex-col items-center justify-center py-20 text-center" role="alert">
+        <p className="text-lg font-semibold text-red-600">Error loading products</p>
+        <p className="text-sm text-gray-500 mt-2">{error}</p>
+        <button type="button" onClick={() => window.location.reload()} className="mt-4 px-4 py-2 bg-[#974400] text-white rounded-lg hover:opacity-90">
           Retry
         </button>
       </div>
@@ -57,9 +50,7 @@ export default function ProductList({productType, search}: ProductListProps) {
     return (
       <div className="flex flex-col items-center justify-center py-20 text-center">
         <p className="text-lg font-semibold text-gray-600">No products found</p>
-        <p className="text-sm text-gray-400 mt-2">
-          Try adjusting your search or selecting another category
-        </p>
+        <p className="text-sm text-gray-400 mt-2">Try adjusting your search or selecting another category.</p>
       </div>
     );
   }
@@ -67,46 +58,27 @@ export default function ProductList({productType, search}: ProductListProps) {
   return (
     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-12">
       {products.map(product => (
-        <div
-          key={product.id}
-          className="bg-[#fffaf5] rounded-2xl p-5 border border-[#eadccf] hover:-translate-y-1 transition-all duration-500"
-        >
-          <Link href={`/${product.id}`} className="block cursor-pointer">
+        <article key={product.id} className="group bg-[#fffaf5] rounded-2xl p-5 border border-[#eadccf] hover:-translate-y-1 hover:shadow-lg transition-all duration-300">
+          <Link href={`/${product.id}`} className="block">
             <div className="relative overflow-hidden rounded-2xl mb-4 aspect-4/3 bg-[#fcf2e3] border border-stone-100">
-              <Image
-                alt={product.name}
-                src={product.image_url}
-                fill
-                sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                className="object-cover transition-transform duration-500 group-hover:scale-105"
-                priority={false}
-                loading="lazy"
-              />
-
+              {product.image_url ? (
+                <Image alt={product.name} src={product.image_url} fill sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw" className="object-cover transition-transform duration-500 group-hover:scale-105" />
+              ) : (
+                <div className="flex h-full items-center justify-center text-sm text-[#8a7266]">Image coming soon</div>
+              )}
               {product.tag && (
-                <div className="absolute top-2 left-2">
-                  <span className="bg-[#f6edde] text-[#795900] tracking-[0.18em] px-2 py-1 rounded-full text-[10px] label-md uppercase backdrop-blur-sm">
-                    {product.tag}
-                  </span>
-                </div>
+                <span className="absolute top-3 left-3 bg-[#f6edde] text-[#795900] tracking-wider px-3 py-1 rounded-full text-[10px] font-bold uppercase">{product.tag}</span>
               )}
             </div>
+            <h3 className="title-sm primary leading-snug line-clamp-2">{product.name}</h3>
           </Link>
-          <div className="space-y-3">
-            <h3 className="title-sm primary leading-snug">{product.name}</h3>
-            <div className="flex justify-between items-center">
-              <span className="text-[20px] italic text-[#974400] font-medium">
-                #{product.price.toFixed(2)}
-              </span>
-              <button
-                onClick={() => addToCart(product)}
-                className="border border-[#974400] text-[#974400] bg-transparent hover:bg-[#974400] hover:text-white p-2 rounded-lg hover:opacity-90 transition-all active:scale-95 flex items-center justify-center"
-              >
-                <span className="material-symbols-outlined">add</span>
-              </button>
-            </div>
+          <div className="mt-3 flex justify-between items-center gap-3">
+            <span className="text-lg text-[#974400] font-semibold tabular-nums">{formatCurrency(product.price)}</span>
+            <button type="button" aria-label={`Add ${product.name} to cart`} onClick={() => addToCart(product)} className="size-10 border border-[#974400] text-[#974400] bg-transparent hover:bg-[#974400] hover:text-white rounded-lg transition-all active:scale-95 flex items-center justify-center">
+              <span className="material-symbols-outlined" aria-hidden="true">add</span>
+            </button>
           </div>
-        </div>
+        </article>
       ))}
     </div>
   );

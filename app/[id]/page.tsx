@@ -24,7 +24,7 @@ export async function generateMetadata({params}: ProductPageProps) {
     openGraph: {
       title: product.name,
       description: product.description,
-      images: product.image_url ? [product.image_url] : [],
+      images: [product.image],
     },
   };
 }
