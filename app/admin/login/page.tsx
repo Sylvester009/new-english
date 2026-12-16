@@ -152,7 +152,6 @@ export default function Login() {
                   Sign In
                 </button>
 
->
               </div>
             </form>
           </div>
