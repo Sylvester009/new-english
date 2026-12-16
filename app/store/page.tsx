@@ -18,5 +18,5 @@ export default async function StorePage({ searchParams }: StorePageProps) {
     ? requestedCategory
     : categories[0];
 
-  return <StoreClient categories={categories} initialCategory={initialCategory} />;
+  return <StoreClient key={initialCategory} categories={categories} initialCategory={initialCategory} />;
 }
