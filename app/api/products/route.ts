@@ -1,31 +1,26 @@
 import { NextRequest, NextResponse } from 'next/server';
-import products from '@/data/products.json';
+import { createClient } from '@/lib/supabase/server';
 
-export const revalidate = 3600;
+export const dynamic = 'force-dynamic';
 
 export async function GET(request: NextRequest) {
-    try {
-        const searchParams = request.nextUrl.searchParams;
-        const category = searchParams.get('category');
+  try {
+    const category = request.nextUrl.searchParams.get('category');
+    const supabase = await createClient();
+    let query = supabase.from('products').select('*');
 
-        let filteredProducts = [...products];
-
-        if (category && category !== 'undefined' && category !== 'null') {
-            filteredProducts = filteredProducts.filter(
-                product => product.category === category
-            );
-        }
-
-        return NextResponse.json(filteredProducts, {
-            headers: {
-                'Cache-Control': 's-maxage=3600, stale-while-revalidate=59',
-            },
-        });
-    } catch (error) {
-        console.error('Error in API route:', error);
-        return NextResponse.json(
-            { error: 'Internal server error' },
-            { status: 500 }
-        );
+    if (category && category !== 'all' && category !== 'undefined' && category !== 'null') {
+      query = query.eq('category', category);
     }
+
+    const { data, error } = await query.order('created_at', { ascending: false });
+    if (error) throw error;
+
+    return NextResponse.json(data ?? [], {
+      headers: { 'Cache-Control': 's-maxage=300, stale-while-revalidate=60' },
+    });
+  } catch (error) {
+    console.error('Error fetching products:', error);
+    return NextResponse.json({ error: 'Unable to load products.' }, { status: 500 });
+  }
 }
