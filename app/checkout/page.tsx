@@ -2,6 +2,7 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
+import {useEffect} from 'react';
 import Delivery from '../components/delivery';
 import Info from '../components/info';
 import Review from '../components/review';
@@ -19,6 +20,15 @@ export default function Checkout() {
   const items = useCartStore(state => state.items);
   const subtotal = useCartStore(state => state.subtotal);
   const subTotal = subtotal();
+
+  useEffect(() => {
+    // Remove legacy persisted checkout data that may contain card details.
+    try {
+      window.localStorage.removeItem('checkout-storage');
+    } catch {
+      // Storage can be unavailable in restricted browser contexts.
+    }
+  }, []);
 
   const hydrated = useHydrated();
 
