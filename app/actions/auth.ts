@@ -4,55 +4,66 @@ import { LoginFormSchema, SignupFormSchema, FormState } from '@/app/lib/definiti
 import { redirect } from 'next/navigation';
 import { createClient } from '@/lib/supabase/server';
 
+function getAppUrl() {
+    if (process.env.NEXT_PUBLIC_SITE_URL) {
+        return process.env.NEXT_PUBLIC_SITE_URL;
+    }
+
+    if (process.env.VERCEL_URL) {
+        return `https://${process.env.VERCEL_URL}`;
+    }
+
+    return 'http://localhost:3000';
+}
+
 export async function signup(state: FormState, formData: FormData) {
-    // Validate form fields using Zod
     const validatedFields = SignupFormSchema.safeParse({
         name: formData.get('name'),
         email: formData.get('email'),
         password: formData.get('password'),
     });
 
-    // If any form fields are invalid, return early
     if (!validatedFields.success) {
         return {
             errors: validatedFields.error.flatten().fieldErrors,
         };
     }
 
-    const { name, email, password } = validatedFields.data
-    const supabase = await createClient()
+    const { name, email, password } = validatedFields.data;
+    const supabase = await createClient();
 
-    // 3. Insert the user into the database or call an Auth Library's API
     const { data, error } = await supabase.auth.signUp({
         email,
         password,
         options: {
-            emailRedirectTo: 'http://localhost:3000/auth/callback',
+            emailRedirectTo: new URL('/auth/callback', getAppUrl()).toString(),
             data: {
-                full_name: name, // This stores the name inside user metadata
+                full_name: name,
             },
         },
-    })
-
+    });
 
     if (error) {
         return {
             message: error.message,
-        }
+        };
     }
 
-    redirect("/store")
+    // Supabase returns no session when email confirmation is enabled.
+    // In that case, let the customer know to verify their email first.
+    if (!data.session) {
+        redirect('/login?registered=true');
+    }
+
+    redirect('/store');
 }
 
-
 export async function login(state: FormState, formData: FormData) {
-    // Validate form fields using Zod
     const validatedFields = LoginFormSchema.safeParse({
         email: formData.get('email'),
         password: formData.get('password'),
     });
 
-    // If any form fields are invalid, return early
     if (!validatedFields.success) {
         return {
             errors: validatedFields.error.flatten().fieldErrors,
@@ -60,32 +71,28 @@ export async function login(state: FormState, formData: FormData) {
     }
 
     const { email, password } = validatedFields.data;
-    const supabase = await createClient()
+    const supabase = await createClient();
 
-    // 3. Insert the user into the database or call an Auth Library's API
-    const { data, error } = await supabase.auth.signInWithPassword({
+    const { error } = await supabase.auth.signInWithPassword({
         email,
         password,
-    })
-
+    });
 
     if (error) {
         return {
             message: error.message,
-        }
+        };
     }
 
-    redirect("/store")
+    redirect('/store');
 }
 
 export async function adminLogin(state: FormState, formData: FormData) {
-    // Validate form fields using Zod
     const validatedFields = LoginFormSchema.safeParse({
         email: formData.get('email'),
         password: formData.get('password'),
     });
 
-    // If any form fields are invalid, return early
     if (!validatedFields.success) {
         return {
             errors: validatedFields.error.flatten().fieldErrors,
@@ -93,37 +100,31 @@ export async function adminLogin(state: FormState, formData: FormData) {
     }
 
     const { email, password } = validatedFields.data;
-    const supabase = await createClient()
-
-    // 3. Insert the user into the database or call an Auth Library's API
-
+    const supabase = await createClient();
 
     const { data, error } = await supabase.auth.signInWithPassword({
         email,
         password,
-    })
+    });
 
     if (error || !data.user) {
         return {
-            message: error?.message || "Invalid credentials",
-        }
+            message: error?.message || 'Invalid credentials',
+        };
     }
 
     const { data: profile, error: profileError } = await supabase
         .from('profiles')
         .select('role')
         .eq('id', data.user.id)
-        .single()
+        .single();
 
     if (profileError || profile?.role !== 'admin') {
-        await supabase.auth.signOut()
+        await supabase.auth.signOut();
         return {
-            message: "Access Denied: You do not have admin permissions.",
-        }
+            message: 'Access denied: you do not have admin permissions.',
+        };
     }
 
-
-
-    // should only redirect if user is an admin
-    redirect("/admin/dashboard")
+    redirect('/admin/dashboard');
 }
